@@ -1,7 +1,6 @@
 import os
 import subprocess
 import tempfile
-import threading
 from contextlib import suppress
 from pathlib import Path
 from uuid import uuid4
@@ -31,6 +30,7 @@ from voicebridge.app_paths import (
     stt_worker_path,
 )
 from voicebridge.audio_recorder import AudioRecorderError, list_input_devices
+from voicebridge.background_jobs import BackgroundThread, managed_popen
 from voicebridge.constants import STT_MODEL
 from voicebridge.modeling_clip_recording_dialog import ModelingClipRecordingDialog
 from voicebridge.modeling_datasets import (
@@ -920,11 +920,15 @@ class ModelingDatasetsWorkflowMixin:
         self.start_next_modeling_clip_verification()
 
     def start_next_modeling_clip_verification(self) -> None:
-        if self.modeling_verification_running or not self.modeling_verification_queue:
+        if (
+            getattr(self, "_closing", False)
+            or self.modeling_verification_running
+            or not self.modeling_verification_queue
+        ):
             return
         job = self.modeling_verification_queue.pop(0)
         self.modeling_verification_running = True
-        threading.Thread(target=self.modeling_clip_verification_worker, args=(job,), daemon=True).start()
+        BackgroundThread(target=self.modeling_clip_verification_worker, args=(job,), daemon=True).start()
 
     def modeling_clip_verification_worker(self, job: dict[str, str]) -> None:
         dataset_id = job["dataset_id"]
@@ -967,7 +971,7 @@ class ModelingDatasetsWorkflowMixin:
                 ]
                 recent_output: list[str] = []
                 creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-                process = subprocess.Popen(
+                process = managed_popen(
                     command,
                     cwd=str(external_base_dir()),
                     stdin=subprocess.DEVNULL,

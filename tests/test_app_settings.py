@@ -62,6 +62,18 @@ def test_cleanup_app_config_archives_corrupt_known_json(tmp_path, monkeypatch) -
     assert list(legacy_backup_dir().glob("modeling_datasets.corrupt-*.json"))
 
 
+def test_failed_settings_migration_keeps_the_legacy_source(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("APPDATA", str(tmp_path))
+    config_dir = _config_dir(tmp_path)
+    config_dir.mkdir()
+    legacy = config_dir / "preferred_voices.json"
+    legacy.write_text(json.dumps({"short_names": ["it-ElsaNeural"]}), encoding="utf-8")
+    monkeypatch.setattr("voicebridge.app_settings.save_app_settings", lambda _settings: False)
+    actions = cleanup_app_config_on_startup()
+    assert legacy.is_file()
+    assert not any("migrated" in action for action in actions)
+
+
 def test_cleanup_app_config_archives_unknown_top_level_json_only(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("APPDATA", str(tmp_path))
     config_dir = _config_dir(tmp_path)

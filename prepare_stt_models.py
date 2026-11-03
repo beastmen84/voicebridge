@@ -25,6 +25,9 @@ ignore_torchcodec_audio_decoding_warning()
 
 
 def configure_cache(root):
+    os.environ["PYANNOTE_METRICS_ENABLED"] = "false"
+    os.environ["OTEL_SDK_DISABLED"] = "true"
+    os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
     model_root = root / "models"
     whisperx_dir = model_root / "whisperx"
     torch_home = model_root / "torch"

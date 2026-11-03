@@ -1,3 +1,4 @@
+-c constraints/ml.txt
 # Optional offline speech-to-text and subtitle alignment support.
 # Uses the shared Python 3.13 ML virtual environment: .venv-ml
 #

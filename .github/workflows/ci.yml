@@ -12,8 +12,16 @@ permissions:
 
 jobs:
   python:
-    name: Python checks
-    runs-on: ubuntu-latest
+    name: Python checks (${{ matrix.os }}, ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.13"
+          - os: windows-latest
+            python: "3.14"
     timeout-minutes: 20
 
     env:
@@ -30,13 +38,16 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: ${{ matrix.python }}
           cache: pip
           cache-dependency-path: |
             requirements.txt
+            requirements-dev.txt
+            constraints/app.txt
             pyproject.toml
 
       - name: Install Linux runtime libraries
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y \
@@ -49,12 +60,13 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt pytest ruff
+          python -m pip install -r requirements.txt -r requirements-dev.txt
 
       - name: Ruff
         run: python -m ruff check .
 
       - name: Lightweight import smoke test
+        shell: bash
         run: |
           python - <<'PY'
           import importlib
@@ -87,3 +99,8 @@ jobs:
 
       - name: Pytest without ML models
         run: python -m pytest -q
+
+      - name: Build Windows application without ML runtime
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./build_app.ps1 -PythonPath (Get-Command python).Source

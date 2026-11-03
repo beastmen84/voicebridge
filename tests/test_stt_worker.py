@@ -1,3 +1,4 @@
+import os
 import warnings
 
 import pytest
@@ -51,6 +52,9 @@ def test_expected_output_suffixes_for_transcript_docx() -> None:
 
 def test_load_optional_module_filters_torchcodec_audio_decoding_warning(monkeypatch) -> None:
     def fake_import_module(module_name: str):
+        assert os.environ["PYANNOTE_METRICS_ENABLED"] == "false"
+        assert os.environ["OTEL_SDK_DISABLED"] == "true"
+        assert os.environ["HF_HUB_DISABLE_TELEMETRY"] == "1"
         warnings.warn_explicit(
             "\ntorchcodec is not installed correctly so built-in audio decoding will fail. Solutions are:",
             UserWarning,
@@ -60,6 +64,9 @@ def test_load_optional_module_filters_torchcodec_audio_decoding_warning(monkeypa
         )
         return module_name
 
+    monkeypatch.setenv("PYANNOTE_METRICS_ENABLED", "true")
+    monkeypatch.setenv("OTEL_SDK_DISABLED", "false")
+    monkeypatch.setenv("HF_HUB_DISABLE_TELEMETRY", "0")
     monkeypatch.setattr("stt_worker.importlib.import_module", fake_import_module)
 
     with warnings.catch_warnings(record=True) as caught:

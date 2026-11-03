@@ -1,0 +1,4 @@
+-c constraints/app.txt
+pytest
+ruff
+pyinstaller

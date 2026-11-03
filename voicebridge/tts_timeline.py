@@ -1,9 +1,13 @@
 import json
+import os
+import shutil
+import tempfile
 from contextlib import suppress
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from voicebridge.atomic_json import atomic_write_json
 from voicebridge.json_schemas import (
     LOCAL_TTS_CHUNKS_JSON_KIND,
     TTS_TIMELINE_JSON_KIND,
@@ -190,6 +194,7 @@ def write_tts_timeline(
     blocks: list[dict[str, Any]],
     source_path: str | Path | None = None,
     total_duration_seconds: float | None = None,
+    destination: Path | None = None,
 ) -> Path:
     cleaned_blocks: list[dict[str, Any]] = []
     for index, block in enumerate(blocks, start=1):
@@ -212,9 +217,51 @@ def write_tts_timeline(
         "total_duration_seconds": total_duration,
         "blocks": cleaned_blocks,
     }
-    timeline_path = tts_timeline_path(audio)
-    timeline_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    timeline_path = destination or tts_timeline_path(audio)
+    atomic_write_json(timeline_path, data, backup=False)
     return timeline_path
+
+
+def commit_tts_output(staged_audio: str | Path, audio_path: str | Path, **timeline_fields: Any) -> None:
+    """Keep the old audio and timeline together if publishing either new file fails."""
+    audio = Path(audio_path)
+    timeline = tts_timeline_path(audio)
+    staging = Path(tempfile.mkdtemp(prefix=".voicebridge-output-", dir=audio.parent))
+    old_audio = staging / "previous-audio"
+    old_timeline = staging / "previous-timeline.json"
+    new_timeline = staging / "timeline.json"
+    audio_installed = False
+    timeline_installed = False
+    keep_recovery = False
+    try:
+        write_tts_timeline(audio, destination=new_timeline, **timeline_fields)
+        if audio.exists():
+            os.replace(audio, old_audio)
+        if timeline.exists():
+            os.replace(timeline, old_timeline)
+        os.replace(staged_audio, audio)
+        audio_installed = True
+        os.replace(new_timeline, timeline)
+        timeline_installed = True
+    except BaseException as original_error:
+        try:
+            if audio_installed:
+                audio.unlink(missing_ok=True)
+            if timeline_installed:
+                timeline.unlink(missing_ok=True)
+            if old_audio.exists():
+                os.replace(old_audio, audio)
+            if old_timeline.exists():
+                os.replace(old_timeline, timeline)
+        except OSError as recovery_error:
+            keep_recovery = True
+            raise OSError(
+                f"Could not restore previous output. Recovery files: {staging}. {recovery_error}"
+            ) from original_error
+        raise
+    finally:
+        if not keep_recovery:
+            shutil.rmtree(staging)
 
 
 def write_audio_cleanup_timeline(

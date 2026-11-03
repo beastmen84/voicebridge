@@ -64,9 +64,18 @@ VOICE_MODELING_DEFAULT_BATCH_SIZE = 2
 VOICE_MODELING_DEFAULT_GRAD_ACCUM_STEPS = 1
 VOICE_MODELING_DEFAULT_MAX_AUDIO_SECONDS = 11
 VOICE_MODELING_XTTS_MAX_TEXT_CHARS = 200
-XTTS_DVAE_DOWNLOAD_URL = "https://huggingface.co/coqui/XTTS-v2/resolve/main/dvae.pth?download=true"
+XTTS_ASSET_REVISION = "6c2b0d75eae4b7047358e3b6bd9325f857d43f77"
+XTTS_ASSET_BASE_URL = f"https://huggingface.co/coqui/XTTS-v2/resolve/{XTTS_ASSET_REVISION}"
+XTTS_DVAE_DOWNLOAD_URL = f"{XTTS_ASSET_BASE_URL}/dvae.pth?download=true"
 XTTS_DVAE_SHA256 = "b29bc227d410d4991e0a8c09b858f77415013eeb9fba9650258e96095557d97a"
-XTTS_MEL_STATS_DOWNLOAD_URL = "https://huggingface.co/coqui/XTTS-v2/resolve/main/mel_stats.pth?download=true"
+XTTS_MEL_STATS_DOWNLOAD_URL = f"{XTTS_ASSET_BASE_URL}/mel_stats.pth?download=true"
+XTTS_MEL_STATS_SHA256 = "1f69422a8a8f344c4fca2f0c6b8d41d2151d6615b7321e48e6bb15ae949b119c"
+XTTS_BASE_MODEL_SHA256 = {
+    "config.json": "ef262b1454dd2a77e1461b0b2cd53e19b8a7624cc131b837d36df67356bc75e8",
+    "model.pth": "c7ea20001c6a0a841c77e252d8409f6a74fb423e79b3206a0771ba5989776187",
+    "speakers_xtts.pth": "f0f6137c19a4eab0cbbe4c99b5babacf68b1746e50da90807708c10e645b943b",
+    "vocab.json": "928260878a59da8a72a2a5b7687fea29d5106137669d90945430fe17e415304a",
+}
 XTTS_TRAINING_ASSETS_MIN_FREE_BYTES = 512 * 1024 * 1024
 VOICE_MODELING_MIN_FREE_BYTES = 2 * 1024 * 1024 * 1024
 
@@ -264,7 +273,7 @@ def download_xtts_training_assets(progress_callback=None, should_cancel=None) ->
     if not local_tts_dvae_ready():
         downloads.append((XTTS_DVAE_DOWNLOAD_URL, local_tts_dvae_path(), XTTS_DVAE_SHA256))
     if not local_tts_mel_stats_ready():
-        downloads.append((XTTS_MEL_STATS_DOWNLOAD_URL, local_tts_mel_stats_path(), ""))
+        downloads.append((XTTS_MEL_STATS_DOWNLOAD_URL, local_tts_mel_stats_path(), XTTS_MEL_STATS_SHA256))
 
     if not downloads:
         if should_cancel and should_cancel():

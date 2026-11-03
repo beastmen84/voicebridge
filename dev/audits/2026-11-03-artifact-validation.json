@@ -1,0 +1,10 @@
+{
+  "frozen_startup": {
+    "running_after_seconds": 20,
+    "qt_widgets_loaded": true,
+    "visible_rendering_tested": false
+  },
+  "version": "1.0.4",
+  "executable_sha256": "bbc3f027310557099d42624083ed40602ebf4999f473a588673f10f1e9596141",
+  "ffmpeg_sha256": "3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec"
+}

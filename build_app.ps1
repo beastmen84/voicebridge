@@ -1,48 +1,51 @@
 param(
-    [switch]$Clean
+    [switch]$Clean,
+    [string]$PythonPath = (Join-Path $PSScriptRoot ".venv\Scripts\python.exe")
 )
 
 $ErrorActionPreference = "Stop"
 
 $bundleDir = Join-Path $PSScriptRoot "dist\VoiceBridge"
 $preserveRoot = Join-Path $PSScriptRoot "dist\.preserve-stt-$PID"
-$preserveNames = @("python-ml", ".stt-bin", "voice_profiles", "modeling_exports", "voice_models", "logs")
+$preserveNames = @("python-ml", ".stt-bin", "models", "voice_profiles", "modeling_exports", "voice_models", "logs")
 
-if ($Clean) {
-    $buildDir = Join-Path $PSScriptRoot "build"
-    foreach ($target in @($buildDir, $bundleDir)) {
-        if (Test-Path $target) {
-            $resolvedRoot = (Resolve-Path $PSScriptRoot).Path
-            $resolvedTarget = (Resolve-Path $target).Path
-            if (-not $resolvedTarget.StartsWith($resolvedRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
-                throw "Refusing to delete outside project folder: $resolvedTarget"
-            }
-            Remove-Item -LiteralPath $resolvedTarget -Recurse -Force
-        }
-    }
-}
-
-if (-not $Clean -and (Test-Path $bundleDir)) {
-    New-Item -ItemType Directory -Path $preserveRoot -Force | Out-Null
-    foreach ($name in $preserveNames) {
-        $source = Join-Path $bundleDir $name
-        if (Test-Path $source) {
-            Move-Item -LiteralPath $source -Destination (Join-Path $preserveRoot $name) -Force
-        }
+function Assert-ProjectChildPath([string]$Path) {
+    $resolvedRoot = [IO.Path]::GetFullPath($PSScriptRoot).TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
+    $resolvedTarget = [IO.Path]::GetFullPath($Path)
+    if (-not $resolvedTarget.StartsWith($resolvedRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw "Refusing to modify outside project folder: $resolvedTarget"
     }
 }
 
 try {
-    & (Join-Path $PSScriptRoot ".venv\Scripts\pyinstaller.exe") `
+    # Preserve runtime and user data before cleaning, including on partial move failure.
+    if (Test-Path -LiteralPath $bundleDir) {
+        New-Item -ItemType Directory -Path $preserveRoot -Force | Out-Null
+        foreach ($name in $preserveNames) {
+            $source = Join-Path $bundleDir $name
+            if (Test-Path -LiteralPath $source) {
+                Assert-ProjectChildPath $source
+                Assert-ProjectChildPath (Join-Path $preserveRoot $name)
+                Move-Item -LiteralPath $source -Destination (Join-Path $preserveRoot $name) -Force
+            }
+        }
+    }
+    if ($Clean) {
+        $buildDir = Join-Path $PSScriptRoot "build"
+        foreach ($target in @($buildDir, $bundleDir)) {
+            if (Test-Path $target) {
+                $resolvedTarget = (Resolve-Path $target).Path
+                Assert-ProjectChildPath $resolvedTarget
+                Remove-Item -LiteralPath $resolvedTarget -Recurse -Force
+            }
+        }
+    }
+
+    & $PythonPath -m PyInstaller `
         --noconfirm `
-        --onedir `
-        --windowed `
-        --icon (Join-Path $PSScriptRoot "images\file_to_mp3.ico") `
-        --add-data "$PSScriptRoot\images;images" `
-        --hidden-import sounddevice `
-        --collect-all _sounddevice_data `
-        --name VoiceBridge `
-        (Join-Path $PSScriptRoot "voicebridge_qt.py")
+        --distpath (Join-Path $PSScriptRoot "dist") `
+        --workpath (Join-Path $PSScriptRoot "build") `
+        (Join-Path $PSScriptRoot "VoiceBridge.spec")
     if ($LASTEXITCODE -ne 0) {
         throw "PyInstaller failed. Exit code: $LASTEXITCODE"
     }
@@ -54,28 +57,21 @@ finally {
             $preserved = Join-Path $preserveRoot $name
             if (Test-Path $preserved) {
                 $destination = Join-Path $bundleDir $name
+                Assert-ProjectChildPath $destination
+                Assert-ProjectChildPath $preserved
                 if (Test-Path $destination) {
-                    Remove-Item -LiteralPath $destination -Recurse -Force
+                    throw "Preserved data could not be restored because the destination exists: $destination. Recovery folder: $preserveRoot"
                 }
                 Move-Item -LiteralPath $preserved -Destination $destination -Force
             }
         }
-        Remove-Item -LiteralPath $preserveRoot -Recurse -Force
+        Assert-ProjectChildPath $preserveRoot
+        Remove-Item -LiteralPath $preserveRoot -Force
     }
 }
 
 if (!(Test-Path $bundleDir)) {
     throw "Expected bundle folder not found: $bundleDir"
-}
-
-$bundledModelsDir = Join-Path $bundleDir "models"
-if (Test-Path $bundledModelsDir) {
-    $resolvedBundle = (Resolve-Path $bundleDir).Path
-    $resolvedModels = (Resolve-Path $bundledModelsDir).Path
-    if (-not $resolvedModels.StartsWith($resolvedBundle, [System.StringComparison]::OrdinalIgnoreCase)) {
-        throw "Refusing to delete models outside bundle folder: $resolvedModels"
-    }
-    Remove-Item -LiteralPath $resolvedModels -Recurse -Force
 }
 
 Copy-Item -Path (Join-Path $PSScriptRoot "stt_worker.py") -Destination $bundleDir -Force
@@ -88,6 +84,8 @@ Copy-Item -Path (Join-Path $PSScriptRoot "voicebridge\__init__.py") -Destination
 $workerSupportModules = @(
     "app_paths",
     "app_settings",
+    "atomic_json",
+    "background_jobs",
     "file_checks",
     "json_schemas",
     "languages",
@@ -107,6 +105,9 @@ foreach ($moduleName in $workerSupportModules) {
 }
 Copy-Item -Path (Join-Path $PSScriptRoot "requirements-stt.txt") -Destination $bundleDir -Force
 Copy-Item -Path (Join-Path $PSScriptRoot "requirements-local-tts.txt") -Destination $bundleDir -Force
+$bundleConstraintsDir = Join-Path $bundleDir "constraints"
+New-Item -ItemType Directory -Path $bundleConstraintsDir -Force | Out-Null
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot "constraints\ml.txt") -Destination $bundleConstraintsDir -Force
 Copy-Item -Path (Join-Path $PSScriptRoot "README.md") -Destination $bundleDir -Force
 Copy-Item -Path (Join-Path $PSScriptRoot "CHANGELOG.md") -Destination $bundleDir -Force
 Copy-Item -Path (Join-Path $PSScriptRoot "CONTRIBUTING.md") -Destination $bundleDir -Force

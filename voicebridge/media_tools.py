@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import TypedDict
 
 from voicebridge.app_paths import external_base_dir
+from voicebridge.background_jobs import managed_run
 
 STT_VIDEO_SUFFIXES = {".mp4", ".mkv", ".mov", ".avi", ".webm", ".m4v"}
 SUPPORTED_AUDIO_SUFFIXES = {".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg"}
@@ -105,7 +106,7 @@ def ffmpeg_subprocess_kwargs():
 
 def run_ffmpeg_subprocess(command, **kwargs):
     check = kwargs.pop("check", False)
-    return subprocess.run(command, check=check, **{**ffmpeg_subprocess_kwargs(), **kwargs})
+    return managed_run(command, check=check, **{**ffmpeg_subprocess_kwargs(), **kwargs})
 
 
 def escape_ffmpeg_concat_path(path):

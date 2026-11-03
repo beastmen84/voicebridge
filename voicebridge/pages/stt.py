@@ -1,6 +1,5 @@
 import os
 import tempfile
-import threading
 from contextlib import suppress
 from pathlib import Path
 
@@ -26,6 +25,7 @@ from voicebridge.app_paths import (
     stt_whisper_model_ready,
     stt_worker_path,
 )
+from voicebridge.background_jobs import BackgroundThread
 from voicebridge.constants import (
     MISSING_ALIGNMENT_PREFIX,
     STT_DEVICE_BY_LABEL,
@@ -216,7 +216,7 @@ class SttWorkflowMixin:
         if getattr(self, "_stt_preflight_refreshing", False):
             return
         self._stt_preflight_refreshing = True
-        threading.Thread(target=self.refresh_stt_preflight_worker, daemon=True).start()
+        BackgroundThread(target=self.refresh_stt_preflight_worker, daemon=True).start()
 
     def refresh_stt_preflight_worker(self):
         ok, summary, details, runtime_info = check_stt_preflight()
@@ -449,7 +449,7 @@ class SttWorkflowMixin:
         self.update_video_subtitle_button_state()
         self.update_audio_cleanup_button_state()
         self.update_video_cleanup_button_state()
-        threading.Thread(
+        BackgroundThread(
             target=self.stt_worker_thread,
             args=(
                 python_path,
@@ -630,7 +630,7 @@ class SttWorkflowMixin:
         self.update_video_subtitle_button_state()
         self.update_audio_cleanup_button_state()
         self.update_video_cleanup_button_state()
-        threading.Thread(
+        BackgroundThread(
             target=self.alignment_model_download_thread,
             args=(python_path, worker_path, language_code),
             daemon=True,
@@ -670,7 +670,7 @@ class SttWorkflowMixin:
         self.update_video_subtitle_button_state()
         self.update_audio_cleanup_button_state()
         self.update_video_cleanup_button_state()
-        threading.Thread(
+        BackgroundThread(
             target=self.stt_model_download_thread,
             args=(python_path, worker_path),
             daemon=True,

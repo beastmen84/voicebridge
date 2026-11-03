@@ -1,5 +1,5 @@
 VoiceBridge third-party notices
-Last updated: 2026-06-07
+Last updated: 2026-11-03
 
 This file summarizes third-party software and model licenses used by VoiceBridge.
 It is a notice file, not legal advice. When dependencies are bundled, their
@@ -40,6 +40,9 @@ FFmpeg executable       GPL-3.0; distributed as a separate        https://ffmpeg
                         executable/runtime media component.       https://www.gyan.dev/ffmpeg/builds/
                         The bundled Gyan.dev Windows build
                         reports --enable-gpl --enable-version3.
+
+The 1.0.4 bundle uses FFmpeg 9.0.2 from imageio-ffmpeg 0.8.0 (Gyan.dev
+essentials build). Runtime synchronization copies that executable to .stt-bin.
 
 Offline ML runtime dependencies
 

@@ -1,3 +1,4 @@
+-c constraints/app.txt
 aiohttp
 edge-tts
 langdetect

@@ -1,10 +1,12 @@
 from pathlib import Path
 
+import pytest
+
 import voicebridge.pages.tts as tts_page
 from voicebridge.pages.tts import TtsWorkflowMixin
 from voicebridge.process_jobs import WorkerProcessOutput, WorkerProcessResult
 from voicebridge.tts_engine import ensure_mp3_suffix, suggested_output_path
-from voicebridge.tts_timeline import load_tts_timeline_for_audio
+from voicebridge.tts_timeline import load_tts_timeline_for_audio, tts_timeline_path
 from voicebridge.voice_profiles import VoiceProfile
 from voicebridge.voices import (
     VOICE_SECTION_OTHER,
@@ -77,7 +79,7 @@ def test_expand_multi_voice_segments_keeps_voice_and_rate_on_internal_chunks() -
     assert all(segment["rate"] == "+0%" for segment in expanded)
     assert all(segment["source_block_index"] == 1 for segment in expanded)
     assert [segment["chunk_index"] for segment in expanded] == list(range(1, len(expanded) + 1))
-    assert expanded[0]["text"].startswith("1, Introduzione.")
+    assert expanded[0]["text"].startswith("1: Introduzione.")
 
 
 def test_local_tts_segment_fields_keep_profile_language() -> None:
@@ -165,6 +167,26 @@ class FakeEdgeConversionWorkflow(FakeTtsWorkflow):
     async def generate_edge_audio_to_file(self, _text, _voice, save_path, _rate):
         with open(save_path, "wb") as audio_file:
             audio_file.write(b"mp3")
+
+
+@pytest.mark.parametrize("mode", ["edge-single", "edge-multi", "local-single", "local-multi"])
+def test_failed_conversion_preserves_previous_audio_and_timeline(tmp_path, mode):
+    output = tmp_path / "previous.mp3"
+    output.write_bytes(b"previous audio")
+    timeline = tts_timeline_path(output)
+    timeline.write_text('{"previous":"timeline"}', encoding="utf-8")
+    workflow = FakeTtsWorkflow()
+    if mode == "edge-single":
+        workflow.conversion_worker("input.txt", str(output), "voice", "+0%", "")
+    elif mode == "edge-multi":
+        workflow.multi_voice_conversion_worker("input.txt", str(output), [])
+    elif mode == "local-single":
+        workflow.local_tts_conversion_worker("python", "worker", "input.txt", str(output), {}, "cpu", "stable", "")
+    else:
+        workflow.local_multi_tts_conversion_worker("python", "worker", "input.txt", str(output), [], "cpu", "stable")
+    assert any(event[0] == "failed" for event in workflow.events)
+    assert output.read_bytes() == b"previous audio"
+    assert timeline.read_text() == '{"previous":"timeline"}'
 
 
 class FakeTtsRetryWorkflow(FakeTtsWorkflow):

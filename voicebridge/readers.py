@@ -175,7 +175,7 @@ def load_ocr_dependencies():
     missing_packages = []
 
     try:
-        fitz_module = importlib.import_module("fitz")
+        fitz_module = importlib.import_module("pymupdf")
     except ImportError:
         fitz_module = None
         missing_packages.append("pymupdf")
@@ -307,20 +307,29 @@ def read_doc_legacy(path):
     Requires Windows + Microsoft Word + pywin32.
     """
     try:
+        import pythoncom
         import win32com.client
     except ImportError as exc:
         raise ValueError("Reading .doc files requires pywin32. Install with: pip install pywin32") from exc
 
     word: Any | None = None
     doc: Any | None = None
+    previous_security = None
+    com_initialized = False
 
     try:
-        word_app: Any = win32com.client.Dispatch("Word.Application")
+        pythoncom.CoInitializeEx(pythoncom.COINIT_APARTMENTTHREADED)
+        com_initialized = True
+        word_app: Any = win32com.client.DispatchEx("Word.Application")
         word = word_app
         word_app.Visible = False
         word_app.DisplayAlerts = 0
+        previous_security = word_app.AutomationSecurity
+        word_app.AutomationSecurity = 3  # msoAutomationSecurityForceDisable
 
-        document: Any = word_app.Documents.Open(os.path.abspath(path), ReadOnly=True)
+        document: Any = word_app.Documents.Open(
+            os.path.abspath(path), ReadOnly=True, AddToRecentFiles=False, Visible=False,
+        )
         doc = document
         text = document.Content.Text
         return text.strip()
@@ -338,8 +347,13 @@ def read_doc_legacy(path):
                 document.Close(False)
         if word is not None:
             word_app: Any = word
+            if previous_security is not None:
+                with suppress(WordComError, OSError, RuntimeError, ValueError):
+                    word_app.AutomationSecurity = previous_security
             with suppress(WordComError, OSError, RuntimeError, ValueError):
                 word_app.Quit()
+        if com_initialized:
+            pythoncom.CoUninitialize()
 
 
 def clean_text(text):

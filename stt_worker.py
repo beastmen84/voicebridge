@@ -71,6 +71,10 @@ def project_root():
 
 def load_optional_module(module_name: str) -> Any:
     if module_name == "whisperx":
+        # Pyannote enables usage metrics by default, independently of HF offline mode.
+        os.environ["PYANNOTE_METRICS_ENABLED"] = "false"
+        os.environ["OTEL_SDK_DISABLED"] = "true"
+        os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
         with warnings.catch_warnings():
             ignore_torchcodec_audio_decoding_warning()
             return importlib.import_module(module_name)
@@ -90,6 +94,7 @@ def configure_model_cache(model_root):
     os.environ["TORCH_HOME"] = str(torch_home)
     os.environ["HF_HOME"] = str(huggingface_home)
     os.environ["NLTK_DATA"] = str(nltk_data)
+    os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
 
 
 def ensure_ffmpeg_on_path():

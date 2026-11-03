@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from voicebridge.app_paths import external_base_dir
 from voicebridge.app_settings import app_config_dir
+from voicebridge.atomic_json import atomic_write_json, read_json_file
 from voicebridge.json_schemas import (
     MODELING_DATASET_EXPORT_JSON_KIND,
     MODELING_DATASETS_JSON_KIND,
@@ -1067,8 +1068,8 @@ def normalized_modeling_dataset(value: Any) -> ModelingDataset | None:
 def load_modeling_datasets(path: Path | None = None) -> list[ModelingDataset]:
     config_path = path or modeling_datasets_config_path()
     try:
-        data = json.loads(config_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+        data = read_json_file(config_path)
+    except (OSError, ValueError):
         return []
     if isinstance(data, dict) and not app_json_version_supported(data, kind=MODELING_DATASETS_JSON_KIND):
         return []
@@ -1083,15 +1084,7 @@ def load_modeling_datasets(path: Path | None = None) -> list[ModelingDataset]:
 
 def save_modeling_datasets(datasets: list[ModelingDataset], path: Path | None = None) -> None:
     config_path = path or modeling_datasets_config_path()
-    config_path.parent.mkdir(parents=True, exist_ok=True)
-    config_path.write_text(
-        json.dumps(
-            with_schema_metadata({"datasets": datasets}, MODELING_DATASETS_JSON_KIND),
-            indent=2,
-            ensure_ascii=False,
-        ) + "\n",
-        encoding="utf-8",
-    )
+    atomic_write_json(config_path, with_schema_metadata({"datasets": datasets}, MODELING_DATASETS_JSON_KIND))
 
 
 def ensure_modeling_datasets_for_profiles(

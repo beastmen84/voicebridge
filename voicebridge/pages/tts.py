@@ -3,7 +3,6 @@ import os
 import re
 import shutil
 import tempfile
-import threading
 import webbrowser
 from collections.abc import Callable
 from contextlib import suppress
@@ -41,6 +40,7 @@ from voicebridge.app_paths import (
     local_tts_worker_path,
     ml_python_path,
 )
+from voicebridge.background_jobs import BackgroundThread
 from voicebridge.constants import (
     DEFAULT_RATE,
     DEFAULT_VOICE_SHORT_NAME,
@@ -88,7 +88,7 @@ from voicebridge.readers import (
 from voicebridge.runtime_errors import is_cuda_runtime_failure
 from voicebridge.tts_engine import TtsCancelled, ensure_mp3_suffix, suggested_output_path
 from voicebridge.tts_text import split_edge_tts_text_for_tts, split_tts_text_for_tts
-from voicebridge.tts_timeline import load_local_tts_chunk_timeline, remove_tts_timeline, write_tts_timeline
+from voicebridge.tts_timeline import commit_tts_output, load_local_tts_chunk_timeline
 from voicebridge.ui.helpers import open_path, qt_file_filter
 from voicebridge.ui.widgets import Card, FilePicker
 from voicebridge.voice_profiles import VoiceProfile
@@ -431,7 +431,7 @@ class TtsWorkflowMixin:
         )
         self.update_tts_button_state()
         self.refresh_home_diagnostics()
-        threading.Thread(target=self.load_voices_worker, daemon=True).start()
+        BackgroundThread(target=self.load_voices_worker, daemon=True).start()
 
     def load_voices_worker(self):
         try:
@@ -680,7 +680,7 @@ class TtsWorkflowMixin:
         self.hide_input_warning()
         self.tts_status.setText(self.tts_text("Reading file text..."))
         self.update_tts_button_state()
-        threading.Thread(target=self.detect_language_worker, args=(path, file_signature(path)), daemon=True).start()
+        BackgroundThread(target=self.detect_language_worker, args=(path, file_signature(path)), daemon=True).start()
 
     def detect_language_worker(self, path, signature):
         try:
@@ -1315,7 +1315,7 @@ class TtsWorkflowMixin:
         self.tts_running_source_path = input_path
         self.tts_cpu_retry_callback = None
         self.start_tts_busy("Reading file...", percent=True)
-        threading.Thread(
+        BackgroundThread(
             target=self.conversion_worker,
             args=(input_path, save_path, voice, rate, cached_text),
             daemon=True,
@@ -1331,7 +1331,7 @@ class TtsWorkflowMixin:
         self.tts_running_source_path = source_path
         self.tts_cpu_retry_callback = None
         self.start_tts_busy(self.tts_text("Generating multi-voice audio..."), percent=True)
-        threading.Thread(
+        BackgroundThread(
             target=self.multi_voice_conversion_worker,
             args=(source_path, save_path, segments),
             daemon=True,
@@ -1397,7 +1397,7 @@ class TtsWorkflowMixin:
             else None
         )
         self.start_tts_busy(self.tts_text("Starting local multi-voice TTS..."), percent=True)
-        threading.Thread(
+        BackgroundThread(
             target=self.local_multi_tts_conversion_worker,
             args=(python_path, worker_path, source_path, save_path, segments, device, preset),
             daemon=True,
@@ -1447,7 +1447,7 @@ class TtsWorkflowMixin:
         self.tts_running_source_path = ""
         self.tts_cpu_retry_callback = None
         self.start_tts_busy(self.tts_text("Downloading XTTS-v2 model..."), percent=True)
-        threading.Thread(
+        BackgroundThread(
             target=self.local_tts_model_download_worker,
             args=(python_path, worker_path),
             daemon=True,
@@ -1570,7 +1570,7 @@ class TtsWorkflowMixin:
             else None
         )
         self.start_tts_busy("Starting local TTS...", percent=True)
-        threading.Thread(
+        BackgroundThread(
             target=self.local_tts_conversion_worker,
             args=(python_path, worker_path, input_path, save_path, profile, device, preset, cached_text),
             daemon=True,
@@ -1653,7 +1653,6 @@ class TtsWorkflowMixin:
         cached_text,
     ):
         try:
-            remove_tts_timeline(save_path)
             text = cached_text if cached_text is not None else read_input_file(input_path)
             if self.tts_cancel_requested:
                 raise TtsCancelled()
@@ -1703,14 +1702,14 @@ class TtsWorkflowMixin:
                             language_code=profile["language_code"],
                         )
                     ]
-                os.replace(temp_mp3_path, save_path)
-                write_tts_timeline(
+                commit_tts_output(
+                    temp_mp3_path,
                     save_path,
                     engine="local",
                     mode="single",
                     source_path=input_path,
                     blocks=timeline_blocks,
-                    total_duration_seconds=audio_duration_seconds(save_path),
+                    total_duration_seconds=audio_duration_seconds(temp_mp3_path),
                 )
                 self.post(self.update_tts_progress_percent, 100)
             self.post(self.conversion_succeeded, save_path, input_path)
@@ -1733,7 +1732,6 @@ class TtsWorkflowMixin:
         preset,
     ):
         try:
-            remove_tts_timeline(save_path)
             with tempfile.TemporaryDirectory(
                 prefix="voicebridge-local-multi-tts-",
                 dir=Path(save_path).resolve().parent,
@@ -1812,14 +1810,14 @@ class TtsWorkflowMixin:
                     concatenate_mp3_files(part_paths, temp_output)
                 if self.tts_cancel_requested:
                     raise TtsCancelled()
-                os.replace(temp_output, save_path)
-                write_tts_timeline(
+                commit_tts_output(
+                    temp_output,
                     save_path,
                     engine="local",
                     mode="multi",
                     source_path=source_path,
                     blocks=timeline_blocks,
-                    total_duration_seconds=audio_duration_seconds(save_path),
+                    total_duration_seconds=audio_duration_seconds(temp_output),
                 )
                 self.post(self.update_tts_progress_percent, 100)
             self.post(self.conversion_succeeded, save_path, source_path)
@@ -1874,7 +1872,6 @@ class TtsWorkflowMixin:
 
     def conversion_worker(self, input_path, save_path, voice, rate, cached_text):
         try:
-            remove_tts_timeline(save_path)
             text = cached_text if cached_text is not None else read_input_file(input_path)
             if self.tts_cancel_requested:
                 raise TtsCancelled()
@@ -1947,14 +1944,14 @@ class TtsWorkflowMixin:
                     concatenate_mp3_files(part_paths, temp_output)
                 if self.tts_cancel_requested:
                     raise TtsCancelled()
-                os.replace(temp_output, save_path)
-                write_tts_timeline(
+                commit_tts_output(
+                    temp_output,
                     save_path,
                     engine="edge",
                     mode="single",
                     source_path=input_path,
                     blocks=timeline_blocks,
-                    total_duration_seconds=audio_duration_seconds(save_path),
+                    total_duration_seconds=audio_duration_seconds(temp_output),
                 )
                 self.post(self.update_tts_progress_percent, 100)
             self.post(self.conversion_succeeded, save_path, input_path)
@@ -1970,7 +1967,6 @@ class TtsWorkflowMixin:
 
     def multi_voice_conversion_worker(self, source_path, save_path, segments):
         try:
-            remove_tts_timeline(save_path)
             with tempfile.TemporaryDirectory(
                 prefix="voicebridge-tts-",
                 dir=Path(save_path).resolve().parent,
@@ -2025,14 +2021,14 @@ class TtsWorkflowMixin:
                     concatenate_mp3_files(part_paths, temp_output)
                 if self.tts_cancel_requested:
                     raise TtsCancelled()
-                os.replace(temp_output, save_path)
-                write_tts_timeline(
+                commit_tts_output(
+                    temp_output,
                     save_path,
                     engine="edge",
                     mode="multi",
                     source_path=source_path,
                     blocks=timeline_blocks,
-                    total_duration_seconds=audio_duration_seconds(save_path),
+                    total_duration_seconds=audio_duration_seconds(temp_output),
                 )
                 self.post(self.update_tts_progress_percent, 100)
             self.post(self.conversion_succeeded, save_path, source_path)

@@ -6,6 +6,21 @@ VoiceBridge currently uses manual release notes. The beta versions below are rec
 
 ## Unreleased
 
+## 1.0.4 - 2026-11-03 - Maintenance and dependency audit
+
+- Updated app dependencies, including Edge TTS 7.3.1 to restore online synthesis, Qt 6.12 and PDF/OCR packages.
+- Updated compatible ML dependencies, Coqui TTS 0.28 and FFmpeg 9.0.2; retained WhisperX-compatible Torch/Transformers.
+- Added tested dependency constraints and a scheduled app dependency security audit.
+- Preserved user data and bundled models during clean builds and partial build failures.
+- Disabled macros in an isolated Word instance and initialized COM on the document reader thread.
+- Coordinated shutdown of background tasks and Windows worker process trees.
+- Preserved previous audio and timeline together when generation or output replacement fails.
+- Added atomic JSON replacement, recovery backups and visible settings-save errors.
+- Pinned XTTS base/training downloads to an immutable revision with SHA-256 verification.
+- Loaded the existing XTTS base model by explicit local paths to avoid implicit model registry downloads.
+- Disabled default Pyannote usage metrics in STT workers and Hugging Face telemetry during model operations.
+- Added Windows/Python 3.14 checks and an app packaging check to CI.
+
 - Changed TTS numbered item normalization from comma to colon for a clearer pause after list numbers.
 
 ## 1.0.3 - PDF TTS text cleanup

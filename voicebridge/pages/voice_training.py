@@ -1,4 +1,3 @@
-import threading
 from contextlib import suppress
 from pathlib import Path
 
@@ -6,6 +5,7 @@ from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QPlainTextEdit, QProgressBar, QPushButton, QSizePolicy
 
 from voicebridge.app_paths import external_base_dir, ml_python_path, voice_modeling_worker_path
+from voicebridge.background_jobs import BackgroundThread
 from voicebridge.file_checks import format_bytes
 from voicebridge.process_jobs import WorkerProcessOutput, run_worker_process_job
 from voicebridge.runtime_errors import is_cuda_runtime_failure
@@ -222,7 +222,7 @@ class VoiceTrainingWorkflowMixin:
             else self.voice_training_text("Starting training...")
         )
         self.update_voice_training_buttons()
-        threading.Thread(
+        BackgroundThread(
             target=self.voice_training_worker,
             args=(build_voice_modeling_training_command(config_path, dry_run=dry_run), dry_run),
             daemon=True,

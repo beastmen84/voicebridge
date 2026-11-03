@@ -11,6 +11,7 @@ from voicebridge.app_paths import (
     stt_whisper_model_required_file_specs,
     stt_worker_path,
 )
+from voicebridge.background_jobs import managed_run
 from voicebridge.file_checks import partial_download_files, required_file_issue
 
 STT_RUNTIME_INSPECTION_TIMEOUT_SECONDS = 45
@@ -65,7 +66,7 @@ def inspect_stt_runtime(
     )
 
     try:
-        result = subprocess.run(
+        result = managed_run(
             [str(python_path), "-c", script],
             capture_output=True,
             text=True,

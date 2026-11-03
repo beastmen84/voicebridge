@@ -16,7 +16,7 @@ Main app environment:
 ```powershell
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip install pytest ruff pyinstaller
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
 Optional ML runtime:
@@ -29,12 +29,22 @@ py -3.13 -m venv .venv-ml
 
 ## Checks
 
+`constraints/app.txt` and `constraints/ml.txt` pin the tested dependency versions. Update the
+appropriate constraints together with the requirements and runtime validation; do not upgrade
+Torch or Transformers past WhisperX's compatible versions in the shared ML environment.
+
 Run:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe dev/audit_dependencies.py --output dev/audits/app-current.json
+.\.venv\Scripts\python.exe dev/audit_dependencies.py --site-packages .venv-ml/Lib/site-packages --output dev/audits/ml-current.json
 ```
+
+The dependency audit exits nonzero when advisories or query errors are present. The ML runtime
+currently retains upstream Torch/Transformers advisories because of WhisperX's constraints;
+keep that result visible. CI covers Linux/Python 3.13, Windows/Python 3.14 and the Windows app build.
 
 ## What Not To Commit
 

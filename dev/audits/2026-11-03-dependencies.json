@@ -1,0 +1,3946 @@
+{
+  "audit_date": "2026-11-03",
+  "source_commit": "84690c1",
+  "scope": "Installed distribution metadata; CUDA local suffix normalized for PyPI queries; advisories do not prove reachability; latest release is not necessarily compatible or stable. Native libraries and model assets are outside the PyPI advisory scan.",
+  "summary": {
+    "app": {
+      "installed_packages": 43,
+      "newer_pypi_releases": 30,
+      "packages_with_advisories": 7
+    },
+    "ml": {
+      "installed_packages": 143,
+      "newer_pypi_releases": 100,
+      "packages_with_advisories": 17
+    },
+    "bundle_ml": {
+      "installed_packages": 143,
+      "newer_pypi_releases": 100,
+      "packages_with_advisories": 17
+    }
+  },
+  "packages": [
+    {
+      "name": "Jinja2",
+      "installed_version_on_pypi": "3.1.6",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.1.6",
+      "latest_requires_python": ">=3.7",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/Jinja2/3.1.6/json"
+    },
+    {
+      "name": "Mako",
+      "installed_version_on_pypi": "1.3.12",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.4.3",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/Mako/1.3.12/json"
+    },
+    {
+      "name": "Markdown",
+      "installed_version_on_pypi": "3.10.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.11.2",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/Markdown/3.10.2/json"
+    },
+    {
+      "name": "MarkupSafe",
+      "installed_version_on_pypi": "3.0.3",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.0.4",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/MarkupSafe/3.0.3/json"
+    },
+    {
+      "name": "PyMuPDF",
+      "installed_version_on_pypi": "1.27.2.3",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "2.1",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/PyMuPDF/1.27.2.3/json"
+    },
+    {
+      "name": "PySide6",
+      "installed_version_on_pypi": "6.11.1",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "6.12.0",
+      "latest_requires_python": "<3.16,>=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/PySide6/6.11.1/json"
+    },
+    {
+      "name": "PySide6_Addons",
+      "installed_version_on_pypi": "6.11.1",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "6.12.0",
+      "latest_requires_python": "<3.16,>=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/PySide6_Addons/6.11.1/json"
+    },
+    {
+      "name": "PySide6_Essentials",
+      "installed_version_on_pypi": "6.11.1",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "6.12.0",
+      "latest_requires_python": "<3.16,>=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/PySide6_Essentials/6.11.1/json"
+    },
+    {
+      "name": "PyYAML",
+      "installed_version_on_pypi": "6.0.3",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "6.0.3",
+      "latest_requires_python": ">=3.8",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/PyYAML/6.0.3/json"
+    },
+    {
+      "name": "Pygments",
+      "installed_version_on_pypi": "2.20.0",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.21.0",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/Pygments/2.20.0/json"
+    },
+    {
+      "name": "SQLAlchemy",
+      "installed_version_on_pypi": "2.0.50",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.1.6",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/SQLAlchemy/2.0.50/json"
+    },
+    {
+      "name": "Werkzeug",
+      "installed_version_on_pypi": "3.1.8",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.1.9",
+      "latest_requires_python": ">=3.9",
+      "advisories": [
+        {
+          "id": "GHSA-g6x2-hccm-hh4m",
+          "aliases": [
+            "CVE-2026-102598"
+          ],
+          "fixed_in": [
+            "3.1.9"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-g6x2-hccm-hh4m"
+        }
+      ],
+      "source": "https://pypi.org/pypi/Werkzeug/3.1.8/json"
+    },
+    {
+      "name": "absl-py",
+      "installed_version_on_pypi": "2.4.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.5.1",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/absl-py/2.4.0/json"
+    },
+    {
+      "name": "aiohappyeyeballs",
+      "installed_version_on_pypi": "2.6.2",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.7.1",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/aiohappyeyeballs/2.6.2/json"
+    },
+    {
+      "name": "aiohttp",
+      "installed_version_on_pypi": "3.14.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.14.5",
+      "latest_requires_python": ">=3.10",
+      "advisories": [
+        {
+          "id": "GHSA-4fvr-rgm6-gqmc",
+          "aliases": [
+            "CVE-2026-54273",
+            "PYSEC-2026-2107"
+          ],
+          "fixed_in": [
+            "3.14.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-4fvr-rgm6-gqmc"
+        },
+        {
+          "id": "GHSA-2fqr-mr3j-6wp8",
+          "aliases": [
+            "CVE-2026-54279",
+            "PYSEC-2026-2112"
+          ],
+          "fixed_in": [
+            "3.14.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-2fqr-mr3j-6wp8"
+        },
+        {
+          "id": "GHSA-63hw-fmq6-xxg2",
+          "aliases": [
+            "CVE-2026-54277",
+            "PYSEC-2026-2110"
+          ],
+          "fixed_in": [
+            "3.14.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-63hw-fmq6-xxg2"
+        },
+        {
+          "id": "GHSA-hpj7-wq8m-9hgp",
+          "aliases": [
+            "CVE-2026-54276",
+            "PYSEC-2026-2109"
+          ],
+          "fixed_in": [
+            "3.14.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-hpj7-wq8m-9hgp"
+        },
+        {
+          "id": "GHSA-g3cq-j2xw-wf74",
+          "aliases": [
+            "CVE-2026-54278",
+            "PYSEC-2026-2111"
+          ],
+          "fixed_in": [
+            "3.14.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-g3cq-j2xw-wf74"
+        },
+        {
+          "id": "GHSA-9x8q-7h8h-wcw9",
+          "aliases": [
+            "CVE-2026-54280",
+            "PYSEC-2026-2113"
+          ],
+          "fixed_in": [
+            "3.14.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-9x8q-7h8h-wcw9"
+        },
+        {
+          "id": "GHSA-xcgm-r5h9-7989",
+          "aliases": [
+            "CVE-2026-54274",
+            "PYSEC-2026-2108"
+          ],
+          "fixed_in": [
+            "3.14.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-xcgm-r5h9-7989"
+        },
+        {
+          "id": "GHSA-4m7w-qmgq-4wj5",
+          "aliases": [
+            "CVE-2026-54275",
+            "PYSEC-2026-237"
+          ],
+          "fixed_in": [
+            "3.14.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-4m7w-qmgq-4wj5"
+        },
+        {
+          "id": "GHSA-mq44-7p77-q5h7",
+          "aliases": [
+            "CVE-2026-59881",
+            "PYSEC-2026-3547"
+          ],
+          "fixed_in": [
+            "3.14.2"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-mq44-7p77-q5h7"
+        },
+        {
+          "id": "GHSA-mfx4-hv73-q22v",
+          "aliases": [
+            "CVE-2026-69243",
+            "PYSEC-2026-3546"
+          ],
+          "fixed_in": [
+            "3.14.2"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-mfx4-hv73-q22v"
+        },
+        {
+          "id": "GHSA-cq5v-8q36-5273",
+          "aliases": [
+            "CVE-2026-69244",
+            "PYSEC-2026-3545"
+          ],
+          "fixed_in": [
+            "3.14.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-cq5v-8q36-5273"
+        },
+        {
+          "id": "GHSA-5wr8-gcqf-gqf3",
+          "aliases": [
+            "CVE-2026-111064"
+          ],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-5wr8-gcqf-gqf3"
+        },
+        {
+          "id": "GHSA-2g87-pp6c-29x5",
+          "aliases": [],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-2g87-pp6c-29x5"
+        },
+        {
+          "id": "GHSA-494j-54xm-rwp3",
+          "aliases": [
+            "CVE-2026-111063"
+          ],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-494j-54xm-rwp3"
+        },
+        {
+          "id": "GHSA-pqxq-w44r-73xw",
+          "aliases": [
+            "CVE-2026-111750"
+          ],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-pqxq-w44r-73xw"
+        },
+        {
+          "id": "GHSA-9xw5-w5jj-pvcg",
+          "aliases": [
+            "CVE-2026-111066"
+          ],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-9xw5-w5jj-pvcg"
+        },
+        {
+          "id": "GHSA-gx76-c99x-2c96",
+          "aliases": [
+            "CVE-2026-111749"
+          ],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-gx76-c99x-2c96"
+        },
+        {
+          "id": "GHSA-6cjc-53gc-5rqm",
+          "aliases": [
+            "CVE-2026-111065"
+          ],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-6cjc-53gc-5rqm"
+        },
+        {
+          "id": "GHSA-f9xw-jh8m-3mwq",
+          "aliases": [
+            "CVE-2026-111748"
+          ],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-f9xw-jh8m-3mwq"
+        }
+      ],
+      "source": "https://pypi.org/pypi/aiohttp/3.14.0/json"
+    },
+    {
+      "name": "aiohttp",
+      "installed_version_on_pypi": "3.14.1",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "3.14.5",
+      "latest_requires_python": ">=3.10",
+      "advisories": [
+        {
+          "id": "GHSA-mq44-7p77-q5h7",
+          "aliases": [
+            "CVE-2026-59881",
+            "PYSEC-2026-3547"
+          ],
+          "fixed_in": [
+            "3.14.2"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-mq44-7p77-q5h7"
+        },
+        {
+          "id": "GHSA-mfx4-hv73-q22v",
+          "aliases": [
+            "CVE-2026-69243",
+            "PYSEC-2026-3546"
+          ],
+          "fixed_in": [
+            "3.14.2"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-mfx4-hv73-q22v"
+        },
+        {
+          "id": "GHSA-cq5v-8q36-5273",
+          "aliases": [
+            "CVE-2026-69244",
+            "PYSEC-2026-3545"
+          ],
+          "fixed_in": [
+            "3.14.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-cq5v-8q36-5273"
+        },
+        {
+          "id": "GHSA-5wr8-gcqf-gqf3",
+          "aliases": [
+            "CVE-2026-111064"
+          ],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-5wr8-gcqf-gqf3"
+        },
+        {
+          "id": "GHSA-2g87-pp6c-29x5",
+          "aliases": [],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-2g87-pp6c-29x5"
+        },
+        {
+          "id": "GHSA-494j-54xm-rwp3",
+          "aliases": [
+            "CVE-2026-111063"
+          ],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-494j-54xm-rwp3"
+        },
+        {
+          "id": "GHSA-pqxq-w44r-73xw",
+          "aliases": [
+            "CVE-2026-111750"
+          ],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-pqxq-w44r-73xw"
+        },
+        {
+          "id": "GHSA-9xw5-w5jj-pvcg",
+          "aliases": [
+            "CVE-2026-111066"
+          ],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-9xw5-w5jj-pvcg"
+        },
+        {
+          "id": "GHSA-gx76-c99x-2c96",
+          "aliases": [
+            "CVE-2026-111749"
+          ],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-gx76-c99x-2c96"
+        },
+        {
+          "id": "GHSA-6cjc-53gc-5rqm",
+          "aliases": [
+            "CVE-2026-111065"
+          ],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-6cjc-53gc-5rqm"
+        },
+        {
+          "id": "GHSA-f9xw-jh8m-3mwq",
+          "aliases": [
+            "CVE-2026-111748"
+          ],
+          "fixed_in": [
+            "3.14.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-f9xw-jh8m-3mwq"
+        }
+      ],
+      "source": "https://pypi.org/pypi/aiohttp/3.14.1/json"
+    },
+    {
+      "name": "aiosignal",
+      "installed_version_on_pypi": "1.4.0",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.4.0",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/aiosignal/1.4.0/json"
+    },
+    {
+      "name": "alembic",
+      "installed_version_on_pypi": "1.18.4",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.20.1",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/alembic/1.18.4/json"
+    },
+    {
+      "name": "altgraph",
+      "installed_version_on_pypi": "0.17.5",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "0.17.5",
+      "latest_requires_python": null,
+      "advisories": [],
+      "source": "https://pypi.org/pypi/altgraph/0.17.5/json"
+    },
+    {
+      "name": "antlr4-python3-runtime",
+      "installed_version_on_pypi": "4.9.3",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "4.13.2",
+      "latest_requires_python": null,
+      "advisories": [],
+      "source": "https://pypi.org/pypi/antlr4-python3-runtime/4.9.3/json"
+    },
+    {
+      "name": "anyascii",
+      "installed_version_on_pypi": "0.3.3",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.3.3",
+      "latest_requires_python": ">=3.3",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/anyascii/0.3.3/json"
+    },
+    {
+      "name": "asteroid-filterbanks",
+      "installed_version_on_pypi": "0.4.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.4.0",
+      "latest_requires_python": ">=3.6",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/asteroid-filterbanks/0.4.0/json"
+    },
+    {
+      "name": "attrs",
+      "installed_version_on_pypi": "26.1.0",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "26.1.0",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/attrs/26.1.0/json"
+    },
+    {
+      "name": "audioop-lts",
+      "installed_version_on_pypi": "0.2.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.2.2",
+      "latest_requires_python": ">=3.13",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/audioop-lts/0.2.2/json"
+    },
+    {
+      "name": "audioread",
+      "installed_version_on_pypi": "3.1.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.1.0",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/audioread/3.1.0/json"
+    },
+    {
+      "name": "av",
+      "installed_version_on_pypi": "17.0.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "19.0.2",
+      "latest_requires_python": ">=3.12",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/av/17.0.1/json"
+    },
+    {
+      "name": "certifi",
+      "installed_version_on_pypi": "2026.5.20",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2026.10.23",
+      "latest_requires_python": ">=3.7",
+      "advisories": [
+        {
+          "id": "GHSA-6q48-6c7w-9gw2",
+          "aliases": [
+            "PYSEC-2026-4320"
+          ],
+          "fixed_in": [
+            "2026.10.18"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-6q48-6c7w-9gw2"
+        }
+      ],
+      "source": "https://pypi.org/pypi/certifi/2026.5.20/json"
+    },
+    {
+      "name": "certifi",
+      "installed_version_on_pypi": "2026.6.17",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "2026.10.23",
+      "latest_requires_python": ">=3.7",
+      "advisories": [
+        {
+          "id": "GHSA-6q48-6c7w-9gw2",
+          "aliases": [
+            "PYSEC-2026-4320"
+          ],
+          "fixed_in": [
+            "2026.10.18"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-6q48-6c7w-9gw2"
+        }
+      ],
+      "source": "https://pypi.org/pypi/certifi/2026.6.17/json"
+    },
+    {
+      "name": "cffi",
+      "installed_version_on_pypi": "2.0.0",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.1.1",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/cffi/2.0.0/json"
+    },
+    {
+      "name": "charset-normalizer",
+      "installed_version_on_pypi": "3.4.7",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.5.2",
+      "latest_requires_python": ">=3.7",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/charset-normalizer/3.4.7/json"
+    },
+    {
+      "name": "click",
+      "installed_version_on_pypi": "8.4.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "8.5.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/click/8.4.1/json"
+    },
+    {
+      "name": "colorama",
+      "installed_version_on_pypi": "0.4.6",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.4.6",
+      "latest_requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/colorama/0.4.6/json"
+    },
+    {
+      "name": "colorlog",
+      "installed_version_on_pypi": "6.10.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "6.12.0",
+      "latest_requires_python": ">=3.6",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/colorlog/6.10.1/json"
+    },
+    {
+      "name": "contourpy",
+      "installed_version_on_pypi": "1.3.3",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.4.0",
+      "latest_requires_python": ">=3.12",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/contourpy/1.3.3/json"
+    },
+    {
+      "name": "coqpit-config",
+      "installed_version_on_pypi": "0.2.5",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.2.5",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/coqpit-config/0.2.5/json"
+    },
+    {
+      "name": "coqui-tts",
+      "installed_version_on_pypi": "0.27.5",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.28.0",
+      "latest_requires_python": "<3.15,>=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/coqui-tts/0.27.5/json"
+    },
+    {
+      "name": "coqui-tts-trainer",
+      "installed_version_on_pypi": "0.3.3",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.4.0",
+      "latest_requires_python": "<3.15,>=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/coqui-tts-trainer/0.3.3/json"
+    },
+    {
+      "name": "ctranslate2",
+      "installed_version_on_pypi": "4.7.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "4.8.5",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/ctranslate2/4.7.2/json"
+    },
+    {
+      "name": "cycler",
+      "installed_version_on_pypi": "0.12.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.12.1",
+      "latest_requires_python": ">=3.8",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/cycler/0.12.1/json"
+    },
+    {
+      "name": "decorator",
+      "installed_version_on_pypi": "5.3.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "5.3.1",
+      "latest_requires_python": ">=3.8",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/decorator/5.3.1/json"
+    },
+    {
+      "name": "docopt",
+      "installed_version_on_pypi": "0.6.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.6.2",
+      "latest_requires_python": null,
+      "advisories": [],
+      "source": "https://pypi.org/pypi/docopt/0.6.2/json"
+    },
+    {
+      "name": "edge-tts",
+      "installed_version_on_pypi": "7.2.8",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "7.3.1",
+      "latest_requires_python": ">=3.7",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/edge-tts/7.2.8/json"
+    },
+    {
+      "name": "einops",
+      "installed_version_on_pypi": "0.8.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.8.2",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/einops/0.8.2/json"
+    },
+    {
+      "name": "faster-whisper",
+      "installed_version_on_pypi": "1.2.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.2.1",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/faster-whisper/1.2.1/json"
+    },
+    {
+      "name": "filelock",
+      "installed_version_on_pypi": "3.29.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "4.2.7",
+      "latest_requires_python": ">=3.11",
+      "advisories": [
+        {
+          "id": "GHSA-v4x8-3wr5-3wq8",
+          "aliases": [
+            "CVE-2026-112940"
+          ],
+          "fixed_in": [
+            "4.2.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-v4x8-3wr5-3wq8"
+        },
+        {
+          "id": "GHSA-9vhv-jxww-xfm5",
+          "aliases": [
+            "CVE-2026-112913"
+          ],
+          "fixed_in": [
+            "4.2.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-9vhv-jxww-xfm5"
+        },
+        {
+          "id": "GHSA-567q-5qvw-pf92",
+          "aliases": [
+            "CVE-2026-112907"
+          ],
+          "fixed_in": [
+            "4.2.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-567q-5qvw-pf92"
+        },
+        {
+          "id": "GHSA-j8f7-rjxc-mr56",
+          "aliases": [
+            "CVE-2026-112936"
+          ],
+          "fixed_in": [
+            "4.0.9"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-j8f7-rjxc-mr56"
+        },
+        {
+          "id": "GHSA-8mx5-7m5m-r77g",
+          "aliases": [
+            "CVE-2026-112910"
+          ],
+          "fixed_in": [
+            "4.2.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-8mx5-7m5m-r77g"
+        },
+        {
+          "id": "GHSA-69hj-f68j-2879",
+          "aliases": [
+            "CVE-2026-112909"
+          ],
+          "fixed_in": [
+            "4.2.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-69hj-f68j-2879"
+        },
+        {
+          "id": "GHSA-rfpc-qcw5-3pc4",
+          "aliases": [
+            "CVE-2026-112939"
+          ],
+          "fixed_in": [
+            "4.2.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-rfpc-qcw5-3pc4"
+        },
+        {
+          "id": "GHSA-cwqr-hh33-gh44",
+          "aliases": [
+            "CVE-2026-112915"
+          ],
+          "fixed_in": [
+            "4.2.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-cwqr-hh33-gh44"
+        },
+        {
+          "id": "GHSA-fq56-3cx3-fjxp",
+          "aliases": [
+            "CVE-2026-112935"
+          ],
+          "fixed_in": [
+            "4.2.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-fq56-3cx3-fjxp"
+        }
+      ],
+      "source": "https://pypi.org/pypi/filelock/3.29.1/json"
+    },
+    {
+      "name": "flatbuffers",
+      "installed_version_on_pypi": "25.12.19",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "25.12.19",
+      "latest_requires_python": null,
+      "advisories": [],
+      "source": "https://pypi.org/pypi/flatbuffers/25.12.19/json"
+    },
+    {
+      "name": "fonttools",
+      "installed_version_on_pypi": "4.63.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "4.68.0",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/fonttools/4.63.0/json"
+    },
+    {
+      "name": "frozenlist",
+      "installed_version_on_pypi": "1.8.0",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.8.0",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/frozenlist/1.8.0/json"
+    },
+    {
+      "name": "fsspec",
+      "installed_version_on_pypi": "2026.4.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2026.9.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [
+        {
+          "id": "GHSA-27vj-qcqg-25rc",
+          "aliases": [
+            "CVE-2026-104851"
+          ],
+          "fixed_in": [
+            "2026.6.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-27vj-qcqg-25rc"
+        }
+      ],
+      "source": "https://pypi.org/pypi/fsspec/2026.4.0/json"
+    },
+    {
+      "name": "googleapis-common-protos",
+      "installed_version_on_pypi": "1.75.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.76.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/googleapis-common-protos/1.75.0/json"
+    },
+    {
+      "name": "greenlet",
+      "installed_version_on_pypi": "3.5.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.5.6",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/greenlet/3.5.1/json"
+    },
+    {
+      "name": "grpcio",
+      "installed_version_on_pypi": "1.81.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.85.1",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/grpcio/1.81.0/json"
+    },
+    {
+      "name": "hf-xet",
+      "installed_version_on_pypi": "1.5.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.8.0",
+      "latest_requires_python": ">=3.8",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/hf-xet/1.5.0/json"
+    },
+    {
+      "name": "hf_transfer",
+      "installed_version_on_pypi": "0.1.9",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.1.9",
+      "latest_requires_python": ">=3.7",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/hf_transfer/0.1.9/json"
+    },
+    {
+      "name": "huggingface_hub",
+      "installed_version_on_pypi": "0.36.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.4.0",
+      "latest_requires_python": ">=3.10.0",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/huggingface_hub/0.36.2/json"
+    },
+    {
+      "name": "idna",
+      "installed_version_on_pypi": "3.18",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.20",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/idna/3.18/json"
+    },
+    {
+      "name": "imageio-ffmpeg",
+      "installed_version_on_pypi": "0.6.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.8.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/imageio-ffmpeg/0.6.0/json"
+    },
+    {
+      "name": "inflect",
+      "installed_version_on_pypi": "7.5.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "7.6.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/inflect/7.5.0/json"
+    },
+    {
+      "name": "iniconfig",
+      "installed_version_on_pypi": "2.3.0",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "2.3.1",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/iniconfig/2.3.0/json"
+    },
+    {
+      "name": "joblib",
+      "installed_version_on_pypi": "1.5.3",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.6.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/joblib/1.5.3/json"
+    },
+    {
+      "name": "julius",
+      "installed_version_on_pypi": "0.2.8",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.2.8",
+      "latest_requires_python": ">=3.9.0",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/julius/0.2.8/json"
+    },
+    {
+      "name": "kiwisolver",
+      "installed_version_on_pypi": "1.5.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.5.1",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/kiwisolver/1.5.0/json"
+    },
+    {
+      "name": "ko-speech-tools",
+      "installed_version_on_pypi": "0.1.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.1.1",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/ko-speech-tools/0.1.0/json"
+    },
+    {
+      "name": "langdetect",
+      "installed_version_on_pypi": "1.0.9",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "1.0.9",
+      "latest_requires_python": "",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/langdetect/1.0.9/json"
+    },
+    {
+      "name": "lazy-loader",
+      "installed_version_on_pypi": "0.5",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.6",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/lazy-loader/0.5/json"
+    },
+    {
+      "name": "librosa",
+      "installed_version_on_pypi": "0.11.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.0.0",
+      "latest_requires_python": ">=3.12",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/librosa/0.11.0/json"
+    },
+    {
+      "name": "lightning",
+      "installed_version_on_pypi": "2.6.5",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.6.6",
+      "latest_requires_python": ">=3.10",
+      "advisories": [
+        {
+          "id": "GHSA-qqmf-gpg7-g8gw",
+          "aliases": [
+            "CVE-2026-58659",
+            "PYSEC-2026-3624",
+            "PYSEC-2026-3967"
+          ],
+          "fixed_in": [
+            "2.6.6"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-qqmf-gpg7-g8gw"
+        }
+      ],
+      "source": "https://pypi.org/pypi/lightning/2.6.5/json"
+    },
+    {
+      "name": "lightning-utilities",
+      "installed_version_on_pypi": "0.15.3",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.15.3",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/lightning-utilities/0.15.3/json"
+    },
+    {
+      "name": "llvmlite",
+      "installed_version_on_pypi": "0.47.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.50.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/llvmlite/0.47.0/json"
+    },
+    {
+      "name": "lxml",
+      "installed_version_on_pypi": "6.1.1",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "6.1.3",
+      "latest_requires_python": ">=3.8",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/lxml/6.1.1/json"
+    },
+    {
+      "name": "markdown-it-py",
+      "installed_version_on_pypi": "4.2.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "4.2.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/markdown-it-py/4.2.0/json"
+    },
+    {
+      "name": "matplotlib",
+      "installed_version_on_pypi": "3.10.9",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.11.2",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/matplotlib/3.10.9/json"
+    },
+    {
+      "name": "mdurl",
+      "installed_version_on_pypi": "0.1.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.1.2",
+      "latest_requires_python": ">=3.7",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/mdurl/0.1.2/json"
+    },
+    {
+      "name": "monotonic-alignment-search",
+      "installed_version_on_pypi": "0.2.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.2.2",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/monotonic-alignment-search/0.2.1/json"
+    },
+    {
+      "name": "more-itertools",
+      "installed_version_on_pypi": "11.1.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "11.2.1",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/more-itertools/11.1.0/json"
+    },
+    {
+      "name": "mpmath",
+      "installed_version_on_pypi": "1.3.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.4.1",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/mpmath/1.3.0/json"
+    },
+    {
+      "name": "msgpack",
+      "installed_version_on_pypi": "1.1.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.2.4",
+      "latest_requires_python": ">=3.10",
+      "advisories": [
+        {
+          "id": "GHSA-6v7p-g79w-8964",
+          "aliases": [
+            "CVE-2026-57585",
+            "PYSEC-2026-3625"
+          ],
+          "fixed_in": [
+            "1.2.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-6v7p-g79w-8964"
+        },
+        {
+          "id": "GHSA-j586-36cw-2gc2",
+          "aliases": [
+            "CVE-2026-114613"
+          ],
+          "fixed_in": [
+            "1.2.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-j586-36cw-2gc2"
+        }
+      ],
+      "source": "https://pypi.org/pypi/msgpack/1.1.2/json"
+    },
+    {
+      "name": "multidict",
+      "installed_version_on_pypi": "6.7.1",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "7.2.1",
+      "latest_requires_python": ">=3.11",
+      "advisories": [
+        {
+          "id": "GHSA-54p9-h82j-f925",
+          "aliases": [
+            "CVE-2026-104874"
+          ],
+          "fixed_in": [
+            "6.9.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-54p9-h82j-f925"
+        }
+      ],
+      "source": "https://pypi.org/pypi/multidict/6.7.1/json"
+    },
+    {
+      "name": "narwhals",
+      "installed_version_on_pypi": "2.22.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.28.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/narwhals/2.22.0/json"
+    },
+    {
+      "name": "networkx",
+      "installed_version_on_pypi": "3.6.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.7",
+      "latest_requires_python": "!=3.14.1,>=3.12",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/networkx/3.6.1/json"
+    },
+    {
+      "name": "nltk",
+      "installed_version_on_pypi": "3.9.4",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.10.4",
+      "latest_requires_python": ">=3.10",
+      "advisories": [
+        {
+          "id": "GHSA-qvv7-cg9c-w4x3",
+          "aliases": [
+            "CVE-2026-12075",
+            "PYSEC-2026-3583"
+          ],
+          "fixed_in": [
+            "3.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-qvv7-cg9c-w4x3"
+        },
+        {
+          "id": "GHSA-fg7f-2386-8897",
+          "aliases": [
+            "CVE-2026-12061",
+            "PYSEC-2026-3582"
+          ],
+          "fixed_in": [
+            "3.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-fg7f-2386-8897"
+        },
+        {
+          "id": "GHSA-xh95-f55m-82fw",
+          "aliases": [
+            "CVE-2026-12074",
+            "PYSEC-2026-3584"
+          ],
+          "fixed_in": [
+            "3.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-xh95-f55m-82fw"
+        },
+        {
+          "id": "GHSA-m42h-3232-vpv3",
+          "aliases": [
+            "CVE-2026-12243",
+            "PYSEC-2026-597"
+          ],
+          "fixed_in": [
+            "3.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-m42h-3232-vpv3"
+        },
+        {
+          "id": "GHSA-6hwm-xvph-95vm",
+          "aliases": [
+            "CVE-2026-78680"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-6hwm-xvph-95vm"
+        },
+        {
+          "id": "GHSA-m4rf-3fr8-xwx3",
+          "aliases": [
+            "CVE-2026-79675",
+            "PYSEC-2026-3749"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-m4rf-3fr8-xwx3"
+        },
+        {
+          "id": "GHSA-f794-5jv7-7672",
+          "aliases": [
+            "CVE-2026-81727",
+            "PYSEC-2026-3741"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-f794-5jv7-7672"
+        },
+        {
+          "id": "GHSA-cw6x-m8jw-qmrh",
+          "aliases": [
+            "CVE-2026-81724",
+            "PYSEC-2026-3739"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-cw6x-m8jw-qmrh"
+        },
+        {
+          "id": "GHSA-ww6m-cw3f-q94g",
+          "aliases": [
+            "CVE-2026-81722",
+            "PYSEC-2026-3738"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-ww6m-cw3f-q94g"
+        },
+        {
+          "id": "GHSA-ff5c-cp5c-9wjf",
+          "aliases": [
+            "CVE-2026-12876"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-ff5c-cp5c-9wjf"
+        },
+        {
+          "id": "GHSA-vp2x-qp44-57v7",
+          "aliases": [
+            "CVE-2026-81723"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-vp2x-qp44-57v7"
+        },
+        {
+          "id": "GHSA-8mgp-746c-j5xp",
+          "aliases": [
+            "CVE-2026-81726",
+            "PYSEC-2026-3740"
+          ],
+          "fixed_in": [
+            "3.10.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-8mgp-746c-j5xp"
+        },
+        {
+          "id": "GHSA-qx2g-xrx7-vfh8",
+          "aliases": [
+            "CVE-2026-72818"
+          ],
+          "fixed_in": [
+            "3.10.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-qx2g-xrx7-vfh8"
+        },
+        {
+          "id": "GHSA-cv22-g7mw-8v73",
+          "aliases": [
+            "CVE-2026-71514",
+            "PYSEC-2026-3790"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-cv22-g7mw-8v73"
+        },
+        {
+          "id": "GHSA-3gqm-fcw5-w839",
+          "aliases": [
+            "CVE-2026-63311",
+            "PYSEC-2026-3723"
+          ],
+          "fixed_in": [
+            "3.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-3gqm-fcw5-w839"
+        },
+        {
+          "id": "GHSA-p3m8-78j2-g5p3",
+          "aliases": [
+            "CVE-2026-62388",
+            "PYSEC-2026-3722"
+          ],
+          "fixed_in": [
+            "3.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-p3m8-78j2-g5p3"
+        },
+        {
+          "id": "GHSA-x5ph-mj9p-rfr8",
+          "aliases": [
+            "CVE-2026-63312",
+            "PYSEC-2026-3730"
+          ],
+          "fixed_in": [
+            "3.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-x5ph-mj9p-rfr8"
+        },
+        {
+          "id": "GHSA-568f-pv23-39p4",
+          "aliases": [
+            "CVE-2026-62385",
+            "PYSEC-2026-3728"
+          ],
+          "fixed_in": [
+            "3.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-568f-pv23-39p4"
+        },
+        {
+          "id": "GHSA-6ww7-3frv-cqxh",
+          "aliases": [
+            "CVE-2026-78682",
+            "PYSEC-2026-3733"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-6ww7-3frv-cqxh"
+        },
+        {
+          "id": "GHSA-97qj-x29f-37w7",
+          "aliases": [
+            "CVE-2026-78681",
+            "PYSEC-2026-3748"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-97qj-x29f-37w7"
+        },
+        {
+          "id": "GHSA-rhp5-r9x4-f5g2",
+          "aliases": [
+            "CVE-2026-78683",
+            "PYSEC-2026-3734"
+          ],
+          "fixed_in": [
+            "3.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-rhp5-r9x4-f5g2"
+        },
+        {
+          "id": "GHSA-p4rw-rvv2-7xwr",
+          "aliases": [
+            "CVE-2026-79676",
+            "PYSEC-2026-3737"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-p4rw-rvv2-7xwr"
+        },
+        {
+          "id": "GHSA-x99w-6fgc-pmfw",
+          "aliases": [
+            "CVE-2026-79657",
+            "PYSEC-2026-3735"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-x99w-6fgc-pmfw"
+        },
+        {
+          "id": "GHSA-3gq4-3j92-5w49",
+          "aliases": [
+            "CVE-2026-79674",
+            "PYSEC-2026-3736"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-3gq4-3j92-5w49"
+        },
+        {
+          "id": "GHSA-8mpw-7fpc-4gqj",
+          "aliases": [
+            "CVE-2026-81725",
+            "PYSEC-2026-3752"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-8mpw-7fpc-4gqj"
+        },
+        {
+          "id": "GHSA-rrv8-h7p8-rx55",
+          "aliases": [
+            "CVE-2026-80205",
+            "PYSEC-2026-3750"
+          ],
+          "fixed_in": [
+            "3.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-rrv8-h7p8-rx55"
+        },
+        {
+          "id": "GHSA-w3v8-gmh9-3wv7",
+          "aliases": [
+            "CVE-2026-80206",
+            "PYSEC-2026-3751"
+          ],
+          "fixed_in": [
+            "3.10.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-w3v8-gmh9-3wv7"
+        },
+        {
+          "id": "GHSA-ffj6-66c4-86gw",
+          "aliases": [
+            "CVE-2026-12261"
+          ],
+          "fixed_in": [
+            "3.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-ffj6-66c4-86gw"
+        },
+        {
+          "id": "GHSA-2jhm-w3mp-jcwr",
+          "aliases": [
+            "CVE-2026-12372"
+          ],
+          "fixed_in": [
+            "3.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-2jhm-w3mp-jcwr"
+        },
+        {
+          "id": "PYSEC-2026-3731",
+          "aliases": [
+            "CVE-2026-65915",
+            "GHSA-72r2-7mfr-5xr9"
+          ],
+          "fixed_in": [
+            "3.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-3731"
+        },
+        {
+          "id": "PYSEC-2026-4318",
+          "aliases": [
+            "CVE-2026-12259"
+          ],
+          "fixed_in": [],
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-4318"
+        }
+      ],
+      "source": "https://pypi.org/pypi/nltk/3.9.4/json"
+    },
+    {
+      "name": "num2words",
+      "installed_version_on_pypi": "0.5.14",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.5.14",
+      "latest_requires_python": null,
+      "advisories": [],
+      "source": "https://pypi.org/pypi/num2words/0.5.14/json"
+    },
+    {
+      "name": "numba",
+      "installed_version_on_pypi": "0.65.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.68.1",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/numba/0.65.1/json"
+    },
+    {
+      "name": "numpy",
+      "installed_version_on_pypi": "2.4.6",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.5.4",
+      "latest_requires_python": ">=3.12",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/numpy/2.4.6/json"
+    },
+    {
+      "name": "omegaconf",
+      "installed_version_on_pypi": "2.3.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.4.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/omegaconf/2.3.0/json"
+    },
+    {
+      "name": "onnxruntime",
+      "installed_version_on_pypi": "1.26.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.31.1",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/onnxruntime/1.26.0/json"
+    },
+    {
+      "name": "opencv-python-headless",
+      "installed_version_on_pypi": "4.13.0.92",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "5.0.0.93",
+      "latest_requires_python": ">=3.6",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/opencv-python-headless/4.13.0.92/json"
+    },
+    {
+      "name": "opentelemetry-api",
+      "installed_version_on_pypi": "1.42.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.45.2",
+      "latest_requires_python": ">=3.10",
+      "advisories": [
+        {
+          "id": "GHSA-xcq7-p3pf-p88h",
+          "aliases": [
+            "CVE-2026-114603"
+          ],
+          "fixed_in": [
+            "1.45.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-xcq7-p3pf-p88h"
+        }
+      ],
+      "source": "https://pypi.org/pypi/opentelemetry-api/1.42.1/json"
+    },
+    {
+      "name": "opentelemetry-exporter-otlp",
+      "installed_version_on_pypi": "1.42.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.45.2",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/opentelemetry-exporter-otlp/1.42.1/json"
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-common",
+      "installed_version_on_pypi": "1.42.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.45.2",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-common/1.42.1/json"
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "installed_version_on_pypi": "1.42.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.45.2",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-grpc/1.42.1/json"
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "installed_version_on_pypi": "1.42.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.45.2",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.42.1/json"
+    },
+    {
+      "name": "opentelemetry-proto",
+      "installed_version_on_pypi": "1.42.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.45.2",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/opentelemetry-proto/1.42.1/json"
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "installed_version_on_pypi": "1.42.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.45.2",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/opentelemetry-sdk/1.42.1/json"
+    },
+    {
+      "name": "opentelemetry-semantic-conventions",
+      "installed_version_on_pypi": "0.63b1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.66b2",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/opentelemetry-semantic-conventions/0.63b1/json"
+    },
+    {
+      "name": "optuna",
+      "installed_version_on_pypi": "4.9.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "5.0.0",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/optuna/4.9.0/json"
+    },
+    {
+      "name": "packaging",
+      "installed_version_on_pypi": "26.2",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "26.3",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/packaging/26.2/json"
+    },
+    {
+      "name": "pandas",
+      "installed_version_on_pypi": "3.0.3",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.1.0",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pandas/3.0.3/json"
+    },
+    {
+      "name": "pefile",
+      "installed_version_on_pypi": "2024.8.26",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "2024.8.26",
+      "latest_requires_python": ">=3.6.0",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pefile/2024.8.26/json"
+    },
+    {
+      "name": "pillow",
+      "installed_version_on_pypi": "12.2.0",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "13.0.0",
+      "latest_requires_python": ">=3.11",
+      "advisories": [
+        {
+          "id": "GHSA-62p4-gmf7-7g93",
+          "aliases": [
+            "BIT-pillow-2026-54058",
+            "CVE-2026-54058",
+            "PYSEC-2026-3493"
+          ],
+          "fixed_in": [
+            "12.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-62p4-gmf7-7g93"
+        },
+        {
+          "id": "GHSA-5x94-69rx-g8h2",
+          "aliases": [
+            "BIT-pillow-2026-54060",
+            "CVE-2026-54060",
+            "PYSEC-2026-2254"
+          ],
+          "fixed_in": [
+            "12.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-5x94-69rx-g8h2"
+        },
+        {
+          "id": "GHSA-8v84-f9pq-wr9x",
+          "aliases": [
+            "BIT-pillow-2026-54059",
+            "CVE-2026-54059",
+            "PYSEC-2026-2253"
+          ],
+          "fixed_in": [
+            "12.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-8v84-f9pq-wr9x"
+        },
+        {
+          "id": "GHSA-phj9-mv4w-65pm",
+          "aliases": [
+            "BIT-pillow-2026-55380",
+            "CVE-2026-55380",
+            "PYSEC-2026-2256"
+          ],
+          "fixed_in": [
+            "12.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-phj9-mv4w-65pm"
+        },
+        {
+          "id": "GHSA-45hq-cxwh-f6vc",
+          "aliases": [
+            "BIT-pillow-2026-55379",
+            "CVE-2026-55379",
+            "PYSEC-2026-2255"
+          ],
+          "fixed_in": [
+            "12.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-45hq-cxwh-f6vc"
+        },
+        {
+          "id": "GHSA-xj96-63gp-2gmr",
+          "aliases": [
+            "BIT-pillow-2026-59197",
+            "CVE-2026-59197",
+            "PYSEC-2026-3454"
+          ],
+          "fixed_in": [
+            "12.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-xj96-63gp-2gmr"
+        },
+        {
+          "id": "GHSA-6r8x-57c9-28j4",
+          "aliases": [
+            "BIT-pillow-2026-59199",
+            "CVE-2026-59199",
+            "PYSEC-2026-3451"
+          ],
+          "fixed_in": [
+            "12.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-6r8x-57c9-28j4"
+        },
+        {
+          "id": "GHSA-fj7v-r99m-22gq",
+          "aliases": [
+            "BIT-pillow-2026-59198",
+            "CVE-2026-59198",
+            "PYSEC-2026-3494"
+          ],
+          "fixed_in": [
+            "12.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-fj7v-r99m-22gq"
+        },
+        {
+          "id": "GHSA-pg7v-jwj7-p798",
+          "aliases": [
+            "BIT-pillow-2026-59203",
+            "CVE-2026-59203",
+            "PYSEC-2026-3452"
+          ],
+          "fixed_in": [
+            "12.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-pg7v-jwj7-p798"
+        },
+        {
+          "id": "GHSA-jjj6-mw9f-p565",
+          "aliases": [
+            "BIT-pillow-2026-59200",
+            "CVE-2026-59200",
+            "PYSEC-2026-3495"
+          ],
+          "fixed_in": [
+            "12.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-jjj6-mw9f-p565"
+        },
+        {
+          "id": "GHSA-vjc4-5qp5-m44j",
+          "aliases": [
+            "BIT-pillow-2026-59204",
+            "CVE-2026-59204",
+            "PYSEC-2026-3496"
+          ],
+          "fixed_in": [
+            "12.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-vjc4-5qp5-m44j"
+        },
+        {
+          "id": "GHSA-9hw9-ch79-4vh6",
+          "aliases": [
+            "BIT-pillow-2026-59205",
+            "CVE-2026-59205",
+            "PYSEC-2026-3453"
+          ],
+          "fixed_in": [
+            "12.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-9hw9-ch79-4vh6"
+        },
+        {
+          "id": "GHSA-p4wg-p73j-c528",
+          "aliases": [
+            "CVE-2026-112895"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-p4wg-p73j-c528"
+        },
+        {
+          "id": "GHSA-65qm-jvmh-6pqg",
+          "aliases": [
+            "CVE-2026-112400"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-65qm-jvmh-6pqg"
+        },
+        {
+          "id": "GHSA-58r4-6rv3-gfh8",
+          "aliases": [
+            "CVE-2026-112397"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-58r4-6rv3-gfh8"
+        },
+        {
+          "id": "GHSA-pchr-8j38-3x4p",
+          "aliases": [
+            "CVE-2026-112896"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-pchr-8j38-3x4p"
+        },
+        {
+          "id": "GHSA-q45j-58j2-45rg",
+          "aliases": [
+            "CVE-2026-112897"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-q45j-58j2-45rg"
+        },
+        {
+          "id": "GHSA-462x-pgg6-55fp",
+          "aliases": [
+            "CVE-2026-112395"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-462x-pgg6-55fp"
+        },
+        {
+          "id": "GHSA-c6hw-5grf-ff96",
+          "aliases": [
+            "CVE-2026-112404"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-c6hw-5grf-ff96"
+        },
+        {
+          "id": "GHSA-vx6w-vv9f-6gvg",
+          "aliases": [
+            "CVE-2026-112899"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-vx6w-vv9f-6gvg"
+        },
+        {
+          "id": "GHSA-7mwm-ghpf-9vrm",
+          "aliases": [
+            "CVE-2026-112402"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-7mwm-ghpf-9vrm"
+        },
+        {
+          "id": "GHSA-w889-685w-c8fh",
+          "aliases": [
+            "CVE-2026-112900"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-w889-685w-c8fh"
+        },
+        {
+          "id": "GHSA-j4m9-6w36-pw47",
+          "aliases": [
+            "CVE-2026-112893"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-j4m9-6w36-pw47"
+        },
+        {
+          "id": "GHSA-27h8-gf7j-v5hc",
+          "aliases": [
+            "CVE-2026-112392"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-27h8-gf7j-v5hc"
+        },
+        {
+          "id": "GHSA-fc9g-5qg7-mf45",
+          "aliases": [
+            "CVE-2026-112891"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-fc9g-5qg7-mf45"
+        },
+        {
+          "id": "GHSA-cp9v-662q-vvx9",
+          "aliases": [
+            "CVE-2026-112405"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-cp9v-662q-vvx9"
+        },
+        {
+          "id": "GHSA-22hg-r758-rrw9",
+          "aliases": [
+            "CVE-2026-112390"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-22hg-r758-rrw9"
+        },
+        {
+          "id": "GHSA-74r2-7ff9-mjj2",
+          "aliases": [
+            "CVE-2026-112401"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-74r2-7ff9-mjj2"
+        },
+        {
+          "id": "GHSA-xgh8-jp6q-p5x8",
+          "aliases": [
+            "CVE-2026-112901"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-xgh8-jp6q-p5x8"
+        },
+        {
+          "id": "GHSA-254f-3936-288h",
+          "aliases": [
+            "CVE-2026-112391"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-254f-3936-288h"
+        },
+        {
+          "id": "GHSA-jg86-v3jv-hrpm",
+          "aliases": [
+            "CVE-2026-112894"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-jg86-v3jv-hrpm"
+        },
+        {
+          "id": "GHSA-f2g6-542v-9j58",
+          "aliases": [
+            "CVE-2026-112406"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-f2g6-542v-9j58"
+        },
+        {
+          "id": "GHSA-5xm2-6676-qcp9",
+          "aliases": [
+            "CVE-2026-112399"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-5xm2-6676-qcp9"
+        },
+        {
+          "id": "GHSA-gg2r-wvfm-q9rx",
+          "aliases": [
+            "CVE-2026-112892"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-gg2r-wvfm-q9rx"
+        },
+        {
+          "id": "GHSA-332p-7hrc-92wf",
+          "aliases": [
+            "CVE-2026-112393"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-332p-7hrc-92wf"
+        },
+        {
+          "id": "GHSA-4rr5-89j8-mwwm",
+          "aliases": [
+            "CVE-2026-112396"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-4rr5-89j8-mwwm"
+        },
+        {
+          "id": "GHSA-24rc-8hj2-v98c",
+          "aliases": [
+            "CVE-2026-96638"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-24rc-8hj2-v98c"
+        },
+        {
+          "id": "GHSA-4rm8-3hmm-39fg",
+          "aliases": [
+            "CVE-2026-96641"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-4rm8-3hmm-39fg"
+        },
+        {
+          "id": "GHSA-mrfp-p49p-3hf2",
+          "aliases": [
+            "CVE-2026-96640"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-mrfp-p49p-3hf2"
+        },
+        {
+          "id": "GHSA-3j72-p6qg-6xp7",
+          "aliases": [
+            "CVE-2026-96642"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-3j72-p6qg-6xp7"
+        },
+        {
+          "id": "GHSA-v9pv-5gc8-w2m6",
+          "aliases": [
+            "CVE-2026-96639"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-v9pv-5gc8-w2m6"
+        },
+        {
+          "id": "GHSA-g4qv-2jxx-769h",
+          "aliases": [
+            "CVE-2026-96643"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-g4qv-2jxx-769h"
+        },
+        {
+          "id": "GHSA-g842-9rc4-69pw",
+          "aliases": [
+            "CVE-2026-96637"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-g842-9rc4-69pw"
+        },
+        {
+          "id": "GHSA-9v9v-9qvf-h2hj",
+          "aliases": [
+            "CVE-2026-96644"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-9v9v-9qvf-h2hj"
+        },
+        {
+          "id": "GHSA-g7cr-3p24-7wf7",
+          "aliases": [
+            "CVE-2026-96778"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-g7cr-3p24-7wf7"
+        },
+        {
+          "id": "GHSA-p8hx-v2p6-rp84",
+          "aliases": [
+            "CVE-2026-96636"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-p8hx-v2p6-rp84"
+        },
+        {
+          "id": "GHSA-78g4-xqwv-q3g8",
+          "aliases": [],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-78g4-xqwv-q3g8"
+        },
+        {
+          "id": "GHSA-654x-cwwv-5j9c",
+          "aliases": [
+            "CVE-2026-114501"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-654x-cwwv-5j9c"
+        },
+        {
+          "id": "GHSA-5x8w-8jj5-q52h",
+          "aliases": [
+            "CVE-2026-112398"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-5x8w-8jj5-q52h"
+        },
+        {
+          "id": "PYSEC-2026-2257",
+          "aliases": [
+            "CVE-2026-55798",
+            "GHSA-4x4j-2g7c-83w6"
+          ],
+          "fixed_in": [
+            "12.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-2257"
+        },
+        {
+          "id": "PYSEC-2026-4327",
+          "aliases": [
+            "CVE-2026-112394",
+            "GHSA-4558-3h8r-v8xp"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-4327"
+        },
+        {
+          "id": "PYSEC-2026-4332",
+          "aliases": [
+            "CVE-2026-112403",
+            "GHSA-8g5g-8vmr-9782"
+          ],
+          "fixed_in": [
+            "13.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-4332"
+        }
+      ],
+      "source": "https://pypi.org/pypi/pillow/12.2.0/json"
+    },
+    {
+      "name": "pip",
+      "installed_version_on_pypi": "26.1.2",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "26.3",
+      "latest_requires_python": ">=3.10",
+      "advisories": [
+        {
+          "id": "GHSA-qwm4-qh6w-59xr",
+          "aliases": [
+            "CVE-2026-13346",
+            "PYSEC-2026-3721"
+          ],
+          "fixed_in": [
+            "26.2.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-qwm4-qh6w-59xr"
+        }
+      ],
+      "source": "https://pypi.org/pypi/pip/26.1.2/json"
+    },
+    {
+      "name": "platformdirs",
+      "installed_version_on_pypi": "4.10.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "4.14.3",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/platformdirs/4.10.0/json"
+    },
+    {
+      "name": "pluggy",
+      "installed_version_on_pypi": "1.6.0",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "1.7.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pluggy/1.6.0/json"
+    },
+    {
+      "name": "pooch",
+      "installed_version_on_pypi": "1.9.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.9.0",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pooch/1.9.0/json"
+    },
+    {
+      "name": "primePy",
+      "installed_version_on_pypi": "1.3",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.3",
+      "latest_requires_python": "",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/primePy/1.3/json"
+    },
+    {
+      "name": "propcache",
+      "installed_version_on_pypi": "0.5.2",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.5.4",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/propcache/0.5.2/json"
+    },
+    {
+      "name": "protobuf",
+      "installed_version_on_pypi": "6.33.6",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "7.36.2",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/protobuf/6.33.6/json"
+    },
+    {
+      "name": "psutil",
+      "installed_version_on_pypi": "7.2.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "7.2.2",
+      "latest_requires_python": ">=3.6",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/psutil/7.2.2/json"
+    },
+    {
+      "name": "pyannote-audio",
+      "installed_version_on_pypi": "4.0.4",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "4.0.7",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pyannote-audio/4.0.4/json"
+    },
+    {
+      "name": "pyannote-core",
+      "installed_version_on_pypi": "6.0.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "6.1.0",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pyannote-core/6.0.1/json"
+    },
+    {
+      "name": "pyannote-database",
+      "installed_version_on_pypi": "6.1.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "6.2.0",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pyannote-database/6.1.1/json"
+    },
+    {
+      "name": "pyannote-metrics",
+      "installed_version_on_pypi": "4.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "4.2.0",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pyannote-metrics/4.1/json"
+    },
+    {
+      "name": "pyannote-pipeline",
+      "installed_version_on_pypi": "4.0.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "4.1.0",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pyannote-pipeline/4.0.0/json"
+    },
+    {
+      "name": "pyannoteai-sdk",
+      "installed_version_on_pypi": "0.4.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.4.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pyannoteai-sdk/0.4.0/json"
+    },
+    {
+      "name": "pycparser",
+      "installed_version_on_pypi": "3.0",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.12",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pycparser/3.0/json"
+    },
+    {
+      "name": "pyinstaller",
+      "installed_version_on_pypi": "6.21.0",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "6.22.3",
+      "latest_requires_python": "<3.16,>=3.8",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pyinstaller/6.21.0/json"
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "installed_version_on_pypi": "2026.6",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "2026.9",
+      "latest_requires_python": ">=3.8",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pyinstaller-hooks-contrib/2026.6/json"
+    },
+    {
+      "name": "pyparsing",
+      "installed_version_on_pypi": "3.3.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.3.3",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pyparsing/3.3.2/json"
+    },
+    {
+      "name": "pypdf",
+      "installed_version_on_pypi": "6.14.2",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "6.21.4",
+      "latest_requires_python": ">=3.9",
+      "advisories": [
+        {
+          "id": "GHSA-fwg2-594c-jp42",
+          "aliases": [
+            "CVE-2026-71852",
+            "PYSEC-2026-3656"
+          ],
+          "fixed_in": [
+            "6.15.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-fwg2-594c-jp42"
+        },
+        {
+          "id": "GHSA-fp3f-mc75-235c",
+          "aliases": [
+            "CVE-2026-71870",
+            "PYSEC-2026-3655"
+          ],
+          "fixed_in": [
+            "6.15.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-fp3f-mc75-235c"
+        },
+        {
+          "id": "GHSA-qv6h-rv94-w285",
+          "aliases": [
+            "CVE-2026-102993"
+          ],
+          "fixed_in": [
+            "6.17.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-qv6h-rv94-w285"
+        },
+        {
+          "id": "GHSA-w23x-9jrw-r45c",
+          "aliases": [
+            "CVE-2026-103000"
+          ],
+          "fixed_in": [
+            "6.19.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-w23x-9jrw-r45c"
+        },
+        {
+          "id": "GHSA-fp3h-c4fm-7vvf",
+          "aliases": [
+            "CVE-2026-102995"
+          ],
+          "fixed_in": [
+            "6.18.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-fp3h-c4fm-7vvf"
+        },
+        {
+          "id": "GHSA-5jq2-8x83-x246",
+          "aliases": [
+            "CVE-2026-102994"
+          ],
+          "fixed_in": [
+            "6.18.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-5jq2-8x83-x246"
+        },
+        {
+          "id": "GHSA-jp53-mhqp-8xcg",
+          "aliases": [
+            "CVE-2026-84309"
+          ],
+          "fixed_in": [
+            "6.16.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-jp53-mhqp-8xcg"
+        },
+        {
+          "id": "GHSA-23w6-3w8w-8484",
+          "aliases": [
+            "CVE-2026-84310"
+          ],
+          "fixed_in": [
+            "6.16.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-23w6-3w8w-8484"
+        },
+        {
+          "id": "GHSA-763m-79hh-57f2",
+          "aliases": [
+            "CVE-2026-84311"
+          ],
+          "fixed_in": [
+            "6.16.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-763m-79hh-57f2"
+        },
+        {
+          "id": "GHSA-php9-fj8v-98fj",
+          "aliases": [
+            "CVE-2026-102998"
+          ],
+          "fixed_in": [
+            "6.19.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-php9-fj8v-98fj"
+        },
+        {
+          "id": "GHSA-g9cg-prrw-2r8q",
+          "aliases": [
+            "CVE-2026-102996"
+          ],
+          "fixed_in": [
+            "6.18.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-g9cg-prrw-2r8q"
+        },
+        {
+          "id": "GHSA-fc8x-2rww-xw9m",
+          "aliases": [
+            "CVE-2026-82398"
+          ],
+          "fixed_in": [
+            "6.15.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-fc8x-2rww-xw9m"
+        },
+        {
+          "id": "GHSA-jw7q-gvrg-4vj3",
+          "aliases": [
+            "CVE-2026-102997"
+          ],
+          "fixed_in": [
+            "6.18.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-jw7q-gvrg-4vj3"
+        },
+        {
+          "id": "GHSA-v247-6f48-mgcj",
+          "aliases": [
+            "CVE-2026-102999"
+          ],
+          "fixed_in": [
+            "6.19.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-v247-6f48-mgcj"
+        },
+        {
+          "id": "GHSA-qfv9-64jg-mh7p",
+          "aliases": [
+            "CVE-2026-113792"
+          ],
+          "fixed_in": [
+            "6.20.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-qfv9-64jg-mh7p"
+        },
+        {
+          "id": "GHSA-7mh2-4gg2-979f",
+          "aliases": [
+            "CVE-2026-113795"
+          ],
+          "fixed_in": [
+            "6.20.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-7mh2-4gg2-979f"
+        },
+        {
+          "id": "GHSA-9mx8-4j7g-633p",
+          "aliases": [
+            "CVE-2026-113793"
+          ],
+          "fixed_in": [
+            "6.20.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-9mx8-4j7g-633p"
+        },
+        {
+          "id": "GHSA-39mj-jf6j-2qj3",
+          "aliases": [
+            "CVE-2026-113794"
+          ],
+          "fixed_in": [
+            "6.20.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-39mj-jf6j-2qj3"
+        },
+        {
+          "id": "GHSA-5hx5-vpf9-5wcv",
+          "aliases": [
+            "CVE-2026-113786"
+          ],
+          "fixed_in": [
+            "6.21.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-5hx5-vpf9-5wcv"
+        },
+        {
+          "id": "GHSA-cgf9-327m-v77c",
+          "aliases": [
+            "CVE-2026-113791"
+          ],
+          "fixed_in": [
+            "6.21.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-cgf9-327m-v77c"
+        },
+        {
+          "id": "GHSA-f54x-cmq8-qg57",
+          "aliases": [
+            "CVE-2026-113790"
+          ],
+          "fixed_in": [
+            "6.21.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-f54x-cmq8-qg57"
+        },
+        {
+          "id": "GHSA-6vvc-x485-93v7",
+          "aliases": [
+            "CVE-2026-113789"
+          ],
+          "fixed_in": [
+            "6.21.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-6vvc-x485-93v7"
+        },
+        {
+          "id": "GHSA-6c7f-9265-g8fw",
+          "aliases": [
+            "CVE-2026-115572"
+          ],
+          "fixed_in": [
+            "6.21.2"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-6c7f-9265-g8fw"
+        },
+        {
+          "id": "GHSA-jr96-gvgh-j3r4",
+          "aliases": [
+            "CVE-2026-115585"
+          ],
+          "fixed_in": [
+            "6.21.2"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-jr96-gvgh-j3r4"
+        },
+        {
+          "id": "GHSA-gmh7-3g9r-mjh5",
+          "aliases": [
+            "CVE-2026-115580"
+          ],
+          "fixed_in": [
+            "6.21.2"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-gmh7-3g9r-mjh5"
+        },
+        {
+          "id": "GHSA-62m5-6wh8-28x7",
+          "aliases": [
+            "CVE-2026-119208"
+          ],
+          "fixed_in": [
+            "6.21.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-62m5-6wh8-28x7"
+        },
+        {
+          "id": "GHSA-42gh-23hr-vphw",
+          "aliases": [
+            "CVE-2026-119206"
+          ],
+          "fixed_in": [
+            "6.21.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-42gh-23hr-vphw"
+        },
+        {
+          "id": "GHSA-x3rh-gjgm-fmqc",
+          "aliases": [
+            "CVE-2026-119209"
+          ],
+          "fixed_in": [
+            "6.21.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-x3rh-gjgm-fmqc"
+        },
+        {
+          "id": "GHSA-4vqv-7265-gm2w",
+          "aliases": [
+            "CVE-2026-119207"
+          ],
+          "fixed_in": [
+            "6.21.3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-4vqv-7265-gm2w"
+        },
+        {
+          "id": "GHSA-5849-834g-hvw5",
+          "aliases": [
+            "CVE-2026-119203"
+          ],
+          "fixed_in": [
+            "6.21.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-5849-834g-hvw5"
+        },
+        {
+          "id": "GHSA-mfr5-77xh-9j7h",
+          "aliases": [
+            "CVE-2026-119205"
+          ],
+          "fixed_in": [
+            "6.21.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-mfr5-77xh-9j7h"
+        },
+        {
+          "id": "GHSA-cggf-277g-3q54",
+          "aliases": [
+            "CVE-2026-119204"
+          ],
+          "fixed_in": [
+            "6.21.4"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-cggf-277g-3q54"
+        }
+      ],
+      "source": "https://pypi.org/pypi/pypdf/6.14.2/json"
+    },
+    {
+      "name": "pysbd",
+      "installed_version_on_pypi": "0.3.4",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.3.4",
+      "latest_requires_python": ">=3",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pysbd/0.3.4/json"
+    },
+    {
+      "name": "pytesseract",
+      "installed_version_on_pypi": "0.3.13",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "0.3.13",
+      "latest_requires_python": ">=3.8",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pytesseract/0.3.13/json"
+    },
+    {
+      "name": "pytest",
+      "installed_version_on_pypi": "9.1.1",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "9.2.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pytest/9.1.1/json"
+    },
+    {
+      "name": "python-dateutil",
+      "installed_version_on_pypi": "2.9.0.post0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "4.0.0",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/python-dateutil/2.9.0.post0/json"
+    },
+    {
+      "name": "python-docx",
+      "installed_version_on_pypi": "1.2.0",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.2.0",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/python-docx/1.2.0/json"
+    },
+    {
+      "name": "pytorch-lightning",
+      "installed_version_on_pypi": "2.6.5",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.6.6",
+      "latest_requires_python": ">=3.10",
+      "advisories": [
+        {
+          "id": "PYSEC-2026-3967",
+          "aliases": [
+            "CVE-2026-58659",
+            "GHSA-qqmf-gpg7-g8gw",
+            "PYSEC-2026-3624"
+          ],
+          "fixed_in": [
+            "2.6.6"
+          ],
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-3967"
+        }
+      ],
+      "source": "https://pypi.org/pypi/pytorch-lightning/2.6.5/json"
+    },
+    {
+      "name": "pytorch-metric-learning",
+      "installed_version_on_pypi": "2.9.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.0.1",
+      "latest_requires_python": ">=3.12",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pytorch-metric-learning/2.9.0/json"
+    },
+    {
+      "name": "pywin32",
+      "installed_version_on_pypi": "312",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "312",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pywin32/312/json"
+    },
+    {
+      "name": "pywin32-ctypes",
+      "installed_version_on_pypi": "0.2.3",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "0.2.3",
+      "latest_requires_python": ">=3.6",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/pywin32-ctypes/0.2.3/json"
+    },
+    {
+      "name": "regex",
+      "installed_version_on_pypi": "2026.5.9",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2026.9.29",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/regex/2026.5.9/json"
+    },
+    {
+      "name": "requests",
+      "installed_version_on_pypi": "2.34.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.34.2",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/requests/2.34.2/json"
+    },
+    {
+      "name": "rich",
+      "installed_version_on_pypi": "15.0.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "15.0.0",
+      "latest_requires_python": ">=3.9.0",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/rich/15.0.0/json"
+    },
+    {
+      "name": "ruff",
+      "installed_version_on_pypi": "0.15.19",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "0.17.3",
+      "latest_requires_python": ">=3.7",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/ruff/0.15.19/json"
+    },
+    {
+      "name": "safetensors",
+      "installed_version_on_pypi": "0.7.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.8.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/safetensors/0.7.0/json"
+    },
+    {
+      "name": "scikit-learn",
+      "installed_version_on_pypi": "1.9.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.9.1",
+      "latest_requires_python": ">=3.11",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/scikit-learn/1.9.0/json"
+    },
+    {
+      "name": "scipy",
+      "installed_version_on_pypi": "1.17.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.18.1",
+      "latest_requires_python": ">=3.12",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/scipy/1.17.1/json"
+    },
+    {
+      "name": "setuptools",
+      "installed_version_on_pypi": "82.0.1",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "84.2.1",
+      "latest_requires_python": ">=3.10",
+      "advisories": [
+        {
+          "id": "GHSA-h35f-9h28-mq5c",
+          "aliases": [
+            "BIT-setuptools-2026-59890",
+            "CVE-2026-59890",
+            "PYSEC-2026-3447"
+          ],
+          "fixed_in": [
+            "83.0.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-h35f-9h28-mq5c"
+        },
+        {
+          "id": "GHSA-xmj3-9gf7-h52w",
+          "aliases": [],
+          "fixed_in": [
+            "84.1.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-xmj3-9gf7-h52w"
+        }
+      ],
+      "source": "https://pypi.org/pypi/setuptools/82.0.1/json"
+    },
+    {
+      "name": "shiboken6",
+      "installed_version_on_pypi": "6.11.1",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "6.12.0",
+      "latest_requires_python": "<3.16,>=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/shiboken6/6.11.1/json"
+    },
+    {
+      "name": "six",
+      "installed_version_on_pypi": "1.17.0",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.17.0",
+      "latest_requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/six/1.17.0/json"
+    },
+    {
+      "name": "sortedcontainers",
+      "installed_version_on_pypi": "2.4.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.4.0",
+      "latest_requires_python": "",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/sortedcontainers/2.4.0/json"
+    },
+    {
+      "name": "sounddevice",
+      "installed_version_on_pypi": "0.5.5",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "0.5.6",
+      "latest_requires_python": ">=3.7",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/sounddevice/0.5.5/json"
+    },
+    {
+      "name": "soundfile",
+      "installed_version_on_pypi": "0.13.1",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.14.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/soundfile/0.13.1/json"
+    },
+    {
+      "name": "soxr",
+      "installed_version_on_pypi": "1.1.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.1.0",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/soxr/1.1.0/json"
+    },
+    {
+      "name": "standard-aifc",
+      "installed_version_on_pypi": "3.13.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.13.0",
+      "latest_requires_python": null,
+      "advisories": [],
+      "source": "https://pypi.org/pypi/standard-aifc/3.13.0/json"
+    },
+    {
+      "name": "standard-chunk",
+      "installed_version_on_pypi": "3.13.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.13.0",
+      "latest_requires_python": null,
+      "advisories": [],
+      "source": "https://pypi.org/pypi/standard-chunk/3.13.0/json"
+    },
+    {
+      "name": "standard-sunau",
+      "installed_version_on_pypi": "3.13.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.13.0",
+      "latest_requires_python": null,
+      "advisories": [],
+      "source": "https://pypi.org/pypi/standard-sunau/3.13.0/json"
+    },
+    {
+      "name": "sympy",
+      "installed_version_on_pypi": "1.14.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.14.0",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/sympy/1.14.0/json"
+    },
+    {
+      "name": "tabulate",
+      "installed_version_on_pypi": "0.10.0",
+      "environments": [
+        "app"
+      ],
+      "latest_on_pypi": "0.10.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/tabulate/0.10.0/json"
+    },
+    {
+      "name": "tensorboard",
+      "installed_version_on_pypi": "2.20.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.21.0",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/tensorboard/2.20.0/json"
+    },
+    {
+      "name": "tensorboard-data-server",
+      "installed_version_on_pypi": "0.7.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.7.2",
+      "latest_requires_python": ">=3.7",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/tensorboard-data-server/0.7.2/json"
+    },
+    {
+      "name": "threadpoolctl",
+      "installed_version_on_pypi": "3.6.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.7.0",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/threadpoolctl/3.6.0/json"
+    },
+    {
+      "name": "tokenizers",
+      "installed_version_on_pypi": "0.22.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.23.3",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/tokenizers/0.22.2/json"
+    },
+    {
+      "name": "torch",
+      "installed_version_on_pypi": "2.8.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.15.0",
+      "latest_requires_python": ">=3.11",
+      "advisories": [
+        {
+          "id": "GHSA-vgrw-7cvw-pwgx",
+          "aliases": [
+            "BIT-pytorch-2025-2999",
+            "CVE-2025-2999",
+            "PYSEC-2025-193"
+          ],
+          "fixed_in": [
+            "2.9.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-vgrw-7cvw-pwgx"
+        },
+        {
+          "id": "GHSA-rrmf-rvhw-rf47",
+          "aliases": [
+            "BIT-pytorch-2025-3000",
+            "CVE-2025-3000",
+            "PYSEC-2025-194"
+          ],
+          "fixed_in": [
+            "2.13.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-rrmf-rvhw-rf47"
+        },
+        {
+          "id": "GHSA-qfhq-4f3w-5fph",
+          "aliases": [
+            "BIT-pytorch-2025-3001",
+            "CVE-2025-3001",
+            "PYSEC-2025-195"
+          ],
+          "fixed_in": [
+            "2.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-qfhq-4f3w-5fph"
+        },
+        {
+          "id": "PYSEC-2025-206",
+          "aliases": [
+            "BIT-pytorch-2025-55554",
+            "CVE-2025-55554"
+          ],
+          "fixed_in": [
+            "2.9.0"
+          ],
+          "url": "https://osv.dev/vulnerability/PYSEC-2025-206"
+        },
+        {
+          "id": "PYSEC-2025-204",
+          "aliases": [
+            "BIT-pytorch-2025-55552",
+            "CVE-2025-55552"
+          ],
+          "fixed_in": [
+            "2.9.0"
+          ],
+          "url": "https://osv.dev/vulnerability/PYSEC-2025-204"
+        },
+        {
+          "id": "PYSEC-2026-139",
+          "aliases": [
+            "BIT-pytorch-2026-4538",
+            "CVE-2026-4538"
+          ],
+          "fixed_in": [],
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-139"
+        },
+        {
+          "id": "PYSEC-2025-203",
+          "aliases": [
+            "BIT-pytorch-2025-55551",
+            "CVE-2025-55551"
+          ],
+          "fixed_in": [
+            "2.9.0"
+          ],
+          "url": "https://osv.dev/vulnerability/PYSEC-2025-203"
+        },
+        {
+          "id": "PYSEC-2026-2286",
+          "aliases": [
+            "CVE-2026-24747",
+            "GHSA-63cw-57p8-fm3p"
+          ],
+          "fixed_in": [
+            "2.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-2286"
+        }
+      ],
+      "source": "https://pypi.org/pypi/torch/2.8.0/json"
+    },
+    {
+      "name": "torch-audiomentations",
+      "installed_version_on_pypi": "0.12.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.12.0",
+      "latest_requires_python": ">=3.6",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/torch-audiomentations/0.12.0/json"
+    },
+    {
+      "name": "torch_pitch_shift",
+      "installed_version_on_pypi": "1.2.5",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.2.5",
+      "latest_requires_python": ">=3.4",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/torch_pitch_shift/1.2.5/json"
+    },
+    {
+      "name": "torchaudio",
+      "installed_version_on_pypi": "2.8.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.11.1",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/torchaudio/2.8.0/json"
+    },
+    {
+      "name": "torchcodec",
+      "installed_version_on_pypi": "0.7.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.17.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/torchcodec/0.7.0/json"
+    },
+    {
+      "name": "torchmetrics",
+      "installed_version_on_pypi": "1.9.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.9.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/torchmetrics/1.9.0/json"
+    },
+    {
+      "name": "torchvision",
+      "installed_version_on_pypi": "0.23.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "0.29.2",
+      "latest_requires_python": "!=3.14.1,>=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/torchvision/0.23.0/json"
+    },
+    {
+      "name": "tqdm",
+      "installed_version_on_pypi": "4.67.3",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "4.70.1",
+      "latest_requires_python": ">=3.8",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/tqdm/4.67.3/json"
+    },
+    {
+      "name": "transformers",
+      "installed_version_on_pypi": "4.57.6",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "5.22.1",
+      "latest_requires_python": ">=3.11.0",
+      "advisories": [
+        {
+          "id": "GHSA-69w3-r845-3855",
+          "aliases": [
+            "CVE-2026-1839",
+            "PYSEC-2026-2288"
+          ],
+          "fixed_in": [
+            "5.0.0rc3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-69w3-r845-3855"
+        },
+        {
+          "id": "GHSA-29pf-2h5f-8g72",
+          "aliases": [
+            "CVE-2026-4372",
+            "PYSEC-2026-2289"
+          ],
+          "fixed_in": [
+            "5.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-29pf-2h5f-8g72"
+        },
+        {
+          "id": "GHSA-fgcw-684q-jj6r",
+          "aliases": [
+            "CVE-2026-5241",
+            "PYSEC-2026-2290"
+          ],
+          "fixed_in": [
+            "5.5.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-fgcw-684q-jj6r"
+        },
+        {
+          "id": "GHSA-x9r9-c232-4q39",
+          "aliases": [
+            "CVE-2026-80047"
+          ],
+          "fixed_in": [],
+          "url": "https://osv.dev/vulnerability/GHSA-x9r9-c232-4q39"
+        },
+        {
+          "id": "GHSA-xrqw-3rrv-vx5w",
+          "aliases": [
+            "CVE-2026-9856"
+          ],
+          "fixed_in": [
+            "5.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-xrqw-3rrv-vx5w"
+        },
+        {
+          "id": "PYSEC-2025-217",
+          "aliases": [
+            "CVE-2025-14929"
+          ],
+          "fixed_in": [],
+          "url": "https://osv.dev/vulnerability/PYSEC-2025-217"
+        }
+      ],
+      "source": "https://pypi.org/pypi/transformers/4.57.6/json"
+    },
+    {
+      "name": "typeguard",
+      "installed_version_on_pypi": "4.5.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "4.6.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/typeguard/4.5.2/json"
+    },
+    {
+      "name": "typing_extensions",
+      "installed_version_on_pypi": "4.15.0",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "4.16.0",
+      "latest_requires_python": ">=3.9",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/typing_extensions/4.15.0/json"
+    },
+    {
+      "name": "tzdata",
+      "installed_version_on_pypi": "2026.2",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2026.6",
+      "latest_requires_python": ">=2",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/tzdata/2026.2/json"
+    },
+    {
+      "name": "urllib3",
+      "installed_version_on_pypi": "2.7.0",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "2.8.0",
+      "latest_requires_python": ">=3.10",
+      "advisories": [
+        {
+          "id": "GHSA-8988-9cw3-xx77",
+          "aliases": [
+            "CVE-2026-97687"
+          ],
+          "fixed_in": [
+            "2.8.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-8988-9cw3-xx77"
+        },
+        {
+          "id": "GHSA-gh4c-6fx4-qh6g",
+          "aliases": [
+            "CVE-2026-97688"
+          ],
+          "fixed_in": [
+            "2.8.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-gh4c-6fx4-qh6g"
+        },
+        {
+          "id": "GHSA-vxq7-64xx-v4gw",
+          "aliases": [
+            "CVE-2026-97689"
+          ],
+          "fixed_in": [
+            "2.8.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-vxq7-64xx-v4gw"
+        }
+      ],
+      "source": "https://pypi.org/pypi/urllib3/2.7.0/json"
+    },
+    {
+      "name": "whisperx",
+      "installed_version_on_pypi": "3.8.6",
+      "environments": [
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "3.8.6",
+      "latest_requires_python": "<3.14,>=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/whisperx/3.8.6/json"
+    },
+    {
+      "name": "yarl",
+      "installed_version_on_pypi": "1.24.2",
+      "environments": [
+        "app",
+        "ml",
+        "bundle_ml"
+      ],
+      "latest_on_pypi": "1.25.1",
+      "latest_requires_python": ">=3.10",
+      "advisories": [],
+      "source": "https://pypi.org/pypi/yarl/1.24.2/json"
+    }
+  ]
+}

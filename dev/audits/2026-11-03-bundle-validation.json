@@ -1,0 +1,26 @@
+{
+  "frozen_modules_match": 56,
+  "edge_tts.version": [
+    "7.3.1",
+    "."
+  ],
+  "aiohttp": [
+    "3.14.5"
+  ],
+  "pypdf._version": [
+    "6.21.4"
+  ],
+  "PIL._version": [
+    "13.0.0"
+  ],
+  "matching_ml_packages": 146,
+  "source_model_fallback": true,
+  "bundled_srt": {
+    "return_code": 0,
+    "seconds": 212.8
+  },
+  "bundled_xtts": {
+    "return_code": 0,
+    "seconds": 82.8
+  }
+}

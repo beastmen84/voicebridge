@@ -1,4 +1,5 @@
 import queue
+import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -33,6 +34,7 @@ from PySide6.QtWidgets import (
 
 from voicebridge.app_paths import external_base_dir, resource_path, source_base_dir, stt_alignment_model_ready
 from voicebridge.app_settings import cleanup_app_config_on_startup, load_app_settings, save_app_settings
+from voicebridge.background_jobs import background_jobs_finished, reset_background_jobs, stop_background_jobs
 from voicebridge.constants import (
     APP_ATTRIBUTION,
     APP_ICON,
@@ -426,6 +428,9 @@ class VoiceBridgeQt(
 
     def __init__(self):
         super().__init__()
+        reset_background_jobs()
+        self._closing = False
+        self._shutdown_complete = False
         cleanup_app_config_on_startup()
         self.app_settings = load_app_settings()
         self.ui_language = normalize_ui_language(self.app_settings.get("ui_language"))
@@ -919,7 +924,7 @@ class VoiceBridgeQt(
         self.update_cleanup_quality_description()
         self.refresh_job_history()
 
-    def save_user_settings(self) -> None:
+    def save_user_settings(self) -> bool:
         if getattr(self, "is_restoring_settings", False):
             return
 
@@ -980,11 +985,52 @@ class VoiceBridgeQt(
             }
 
         self.app_settings = settings
-        save_app_settings(settings)
+        if not save_app_settings(settings):
+            self.show_error(
+                self.static_ui_text("Settings"),
+                self.static_ui_text("Could not save settings. Check available disk space and folder permissions."),
+            )
+            return False
+        return True
 
     def closeEvent(self, event):
-        self.save_user_settings()
-        super().closeEvent(event)
+        if self._shutdown_complete:
+            super().closeEvent(event)
+            return
+        event.ignore()
+        if self._closing:
+            return
+        if self.save_user_settings() is False:
+            return
+        self._closing = True
+        self._shutdown_started = time.monotonic()
+        for name in (
+            "tts_cancel_requested", "stt_cancel_requested", "video_cancel_requested",
+            "audio_cleanup_cancel_requested", "cleanup_cancel_requested",
+            "voice_training_cancel_requested", "voice_modeling_dvae_cancel_requested",
+        ):
+            setattr(self, name, True)
+        self.modeling_verification_queue = []
+        if self.edge_tts_retry_timer is not None:
+            self.edge_tts_retry_timer.stop()
+        self.stop_audio_cleanup_playback()
+        self.stop_cleanup_filmstrip_background_work()
+        self.setEnabled(False)
+        stop_background_jobs()
+        QTimer.singleShot(50, self.finish_close)
+
+    def finish_close(self):
+        self.process_ui_queue()
+        elapsed = time.monotonic() - self._shutdown_started
+        if elapsed > 2:
+            stop_background_jobs(force=True)
+        if background_jobs_finished() or elapsed > 15:
+            # Network/document-reader threads are daemons and cannot start more children.
+            self._shutdown_complete = True
+            self.timer.stop()
+            self.close()
+        else:
+            QTimer.singleShot(100, self.finish_close)
 
     def post(self, callback, *args):
         self.ui_queue.put((callback, args))
@@ -1026,6 +1072,8 @@ class VoiceBridgeQt(
         buttons=QMessageBox.StandardButton.Ok,
         default_button=QMessageBox.StandardButton.Ok,
     ):
+        if getattr(self, "_closing", False):
+            return QMessageBox.StandardButton.No
         dialog = QDialog(self)
         dialog.setWindowTitle(title)
         dialog.setModal(True)

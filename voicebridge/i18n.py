@@ -158,6 +158,10 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
 }
 
 STATIC_TEXT_TRANSLATIONS_IT = {
+    "Settings": "Impostazioni",
+    "Could not save settings. Check available disk space and folder permissions.": (
+        "Impossibile salvare le impostazioni. Controlla lo spazio disponibile e i permessi della cartella."
+    ),
     "Yes": "Sì",
     "No": "No",
     "OK": "OK",

@@ -1,8 +1,12 @@
 import json
 from pathlib import Path
 
+import pytest
+
+import voicebridge.tts_timeline as timeline_module
 from voicebridge.json_schemas import LOCAL_TTS_CHUNKS_JSON_KIND, TTS_TIMELINE_JSON_KIND, current_schema_version
 from voicebridge.tts_timeline import (
+    commit_tts_output,
     load_local_tts_chunk_timeline,
     load_tts_timeline_for_audio,
     remove_tts_timeline,
@@ -13,6 +17,42 @@ from voicebridge.tts_timeline import (
     write_local_tts_chunk_timeline,
     write_tts_timeline,
 )
+
+
+def test_output_commit_restores_audio_and_timeline_if_second_publish_fails(tmp_path, monkeypatch):
+    audio = tmp_path / "book.mp3"
+    staged = tmp_path / "new.mp3"
+    audio.write_bytes(b"previous audio")
+    staged.write_bytes(b"new audio")
+    sidecar = tts_timeline_path(audio)
+    sidecar.write_text('{"old": "timeline"}', encoding="utf-8")
+    real_replace = timeline_module.os.replace
+
+    def fail_new_timeline(source, destination):
+        if source.name == "timeline.json" and destination == sidecar:
+            raise PermissionError("locked sidecar")
+        return real_replace(source, destination)
+
+    monkeypatch.setattr(timeline_module.os, "replace", fail_new_timeline)
+    with pytest.raises(PermissionError):
+        commit_tts_output(
+            staged, audio, engine="edge", mode="single",
+            blocks=[{"start_seconds": 0, "end_seconds": 1, "text": "new"}],
+        )
+    assert audio.read_bytes() == b"previous audio"
+    assert json.loads(sidecar.read_text()) == {"old": "timeline"}
+
+
+def test_output_commit_writes_final_audio_path_into_timeline(tmp_path):
+    audio = tmp_path / "book.mp3"
+    staged = tmp_path / "new.mp3"
+    staged.write_bytes(b"new audio")
+    commit_tts_output(
+        staged, audio, engine="edge", mode="single",
+        blocks=[{"start_seconds": 0, "end_seconds": 1, "text": "new"}],
+    )
+    assert audio.read_bytes() == b"new audio"
+    assert json.loads(tts_timeline_path(audio).read_text())["audio_path"] == str(audio.resolve())
 
 
 def test_write_and_load_tts_timeline(tmp_path: Path) -> None:

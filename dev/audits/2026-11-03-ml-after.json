@@ -1,0 +1,1035 @@
+{
+  "checked_at": "2026-11-03T13:09:33.896573+00:00",
+  "scope": "PyPI package advisories; presence does not prove application reachability; native libraries excluded",
+  "package_count": 146,
+  "affected_packages": 2,
+  "query_errors": 0,
+  "packages": [
+    {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "source": "https://pypi.org/pypi/Jinja2/3.1.6/json",
+      "advisories": []
+    },
+    {
+      "name": "Mako",
+      "version": "1.3.12",
+      "source": "https://pypi.org/pypi/Mako/1.3.12/json",
+      "advisories": []
+    },
+    {
+      "name": "Markdown",
+      "version": "3.10.2",
+      "source": "https://pypi.org/pypi/Markdown/3.10.2/json",
+      "advisories": []
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.3",
+      "source": "https://pypi.org/pypi/MarkupSafe/3.0.3/json",
+      "advisories": []
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "source": "https://pypi.org/pypi/PyYAML/6.0.3/json",
+      "advisories": []
+    },
+    {
+      "name": "Pygments",
+      "version": "2.20.0",
+      "source": "https://pypi.org/pypi/Pygments/2.20.0/json",
+      "advisories": []
+    },
+    {
+      "name": "SQLAlchemy",
+      "version": "2.0.50",
+      "source": "https://pypi.org/pypi/SQLAlchemy/2.0.50/json",
+      "advisories": []
+    },
+    {
+      "name": "Werkzeug",
+      "version": "3.1.9",
+      "source": "https://pypi.org/pypi/Werkzeug/3.1.9/json",
+      "advisories": []
+    },
+    {
+      "name": "absl-py",
+      "version": "2.4.0",
+      "source": "https://pypi.org/pypi/absl-py/2.4.0/json",
+      "advisories": []
+    },
+    {
+      "name": "aiohappyeyeballs",
+      "version": "2.6.2",
+      "source": "https://pypi.org/pypi/aiohappyeyeballs/2.6.2/json",
+      "advisories": []
+    },
+    {
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "source": "https://pypi.org/pypi/aiohttp/3.14.5/json",
+      "advisories": []
+    },
+    {
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "source": "https://pypi.org/pypi/aiosignal/1.4.0/json",
+      "advisories": []
+    },
+    {
+      "name": "alembic",
+      "version": "1.18.4",
+      "source": "https://pypi.org/pypi/alembic/1.18.4/json",
+      "advisories": []
+    },
+    {
+      "name": "antlr4-python3-runtime",
+      "version": "4.9.3",
+      "source": "https://pypi.org/pypi/antlr4-python3-runtime/4.9.3/json",
+      "advisories": []
+    },
+    {
+      "name": "anyascii",
+      "version": "0.3.3",
+      "source": "https://pypi.org/pypi/anyascii/0.3.3/json",
+      "advisories": []
+    },
+    {
+      "name": "asteroid-filterbanks",
+      "version": "0.4.0",
+      "source": "https://pypi.org/pypi/asteroid-filterbanks/0.4.0/json",
+      "advisories": []
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "source": "https://pypi.org/pypi/attrs/26.1.0/json",
+      "advisories": []
+    },
+    {
+      "name": "audioop-lts",
+      "version": "0.2.2",
+      "source": "https://pypi.org/pypi/audioop-lts/0.2.2/json",
+      "advisories": []
+    },
+    {
+      "name": "audioread",
+      "version": "3.1.0",
+      "source": "https://pypi.org/pypi/audioread/3.1.0/json",
+      "advisories": []
+    },
+    {
+      "name": "av",
+      "version": "17.0.1",
+      "source": "https://pypi.org/pypi/av/17.0.1/json",
+      "advisories": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.10.23",
+      "source": "https://pypi.org/pypi/certifi/2026.10.23/json",
+      "advisories": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.0.0",
+      "source": "https://pypi.org/pypi/cffi/2.0.0/json",
+      "advisories": []
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.4.7",
+      "source": "https://pypi.org/pypi/charset-normalizer/3.4.7/json",
+      "advisories": []
+    },
+    {
+      "name": "click",
+      "version": "8.4.1",
+      "source": "https://pypi.org/pypi/click/8.4.1/json",
+      "advisories": []
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "source": "https://pypi.org/pypi/colorama/0.4.6/json",
+      "advisories": []
+    },
+    {
+      "name": "colorlog",
+      "version": "6.10.1",
+      "source": "https://pypi.org/pypi/colorlog/6.10.1/json",
+      "advisories": []
+    },
+    {
+      "name": "contourpy",
+      "version": "1.3.3",
+      "source": "https://pypi.org/pypi/contourpy/1.3.3/json",
+      "advisories": []
+    },
+    {
+      "name": "coqpit-config",
+      "version": "0.2.5",
+      "source": "https://pypi.org/pypi/coqpit-config/0.2.5/json",
+      "advisories": []
+    },
+    {
+      "name": "coqui-tts",
+      "version": "0.28.0",
+      "source": "https://pypi.org/pypi/coqui-tts/0.28.0/json",
+      "advisories": []
+    },
+    {
+      "name": "coqui-tts-trainer",
+      "version": "0.4.0",
+      "source": "https://pypi.org/pypi/coqui-tts-trainer/0.4.0/json",
+      "advisories": []
+    },
+    {
+      "name": "ctranslate2",
+      "version": "4.7.2",
+      "source": "https://pypi.org/pypi/ctranslate2/4.7.2/json",
+      "advisories": []
+    },
+    {
+      "name": "cycler",
+      "version": "0.12.1",
+      "source": "https://pypi.org/pypi/cycler/0.12.1/json",
+      "advisories": []
+    },
+    {
+      "name": "decorator",
+      "version": "5.3.1",
+      "source": "https://pypi.org/pypi/decorator/5.3.1/json",
+      "advisories": []
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "source": "https://pypi.org/pypi/defusedxml/0.7.1/json",
+      "advisories": []
+    },
+    {
+      "name": "docopt",
+      "version": "0.6.2",
+      "source": "https://pypi.org/pypi/docopt/0.6.2/json",
+      "advisories": []
+    },
+    {
+      "name": "einops",
+      "version": "0.8.2",
+      "source": "https://pypi.org/pypi/einops/0.8.2/json",
+      "advisories": []
+    },
+    {
+      "name": "faster-whisper",
+      "version": "1.2.1",
+      "source": "https://pypi.org/pypi/faster-whisper/1.2.1/json",
+      "advisories": []
+    },
+    {
+      "name": "filelock",
+      "version": "4.2.7",
+      "source": "https://pypi.org/pypi/filelock/4.2.7/json",
+      "advisories": []
+    },
+    {
+      "name": "flatbuffers",
+      "version": "25.12.19",
+      "source": "https://pypi.org/pypi/flatbuffers/25.12.19/json",
+      "advisories": []
+    },
+    {
+      "name": "fonttools",
+      "version": "4.63.0",
+      "source": "https://pypi.org/pypi/fonttools/4.63.0/json",
+      "advisories": []
+    },
+    {
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "source": "https://pypi.org/pypi/frozenlist/1.8.0/json",
+      "advisories": []
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "source": "https://pypi.org/pypi/fsspec/2026.9.0/json",
+      "advisories": []
+    },
+    {
+      "name": "googleapis-common-protos",
+      "version": "1.75.0",
+      "source": "https://pypi.org/pypi/googleapis-common-protos/1.75.0/json",
+      "advisories": []
+    },
+    {
+      "name": "greenlet",
+      "version": "3.5.1",
+      "source": "https://pypi.org/pypi/greenlet/3.5.1/json",
+      "advisories": []
+    },
+    {
+      "name": "grpcio",
+      "version": "1.81.0",
+      "source": "https://pypi.org/pypi/grpcio/1.81.0/json",
+      "advisories": []
+    },
+    {
+      "name": "hf-xet",
+      "version": "1.8.0",
+      "source": "https://pypi.org/pypi/hf-xet/1.8.0/json",
+      "advisories": []
+    },
+    {
+      "name": "hf_transfer",
+      "version": "0.1.9",
+      "source": "https://pypi.org/pypi/hf_transfer/0.1.9/json",
+      "advisories": []
+    },
+    {
+      "name": "huggingface_hub",
+      "version": "0.36.2",
+      "source": "https://pypi.org/pypi/huggingface_hub/0.36.2/json",
+      "advisories": []
+    },
+    {
+      "name": "idna",
+      "version": "3.18",
+      "source": "https://pypi.org/pypi/idna/3.18/json",
+      "advisories": []
+    },
+    {
+      "name": "imageio-ffmpeg",
+      "version": "0.8.0",
+      "source": "https://pypi.org/pypi/imageio-ffmpeg/0.8.0/json",
+      "advisories": []
+    },
+    {
+      "name": "inflect",
+      "version": "7.5.0",
+      "source": "https://pypi.org/pypi/inflect/7.5.0/json",
+      "advisories": []
+    },
+    {
+      "name": "joblib",
+      "version": "1.5.3",
+      "source": "https://pypi.org/pypi/joblib/1.5.3/json",
+      "advisories": []
+    },
+    {
+      "name": "julius",
+      "version": "0.2.8",
+      "source": "https://pypi.org/pypi/julius/0.2.8/json",
+      "advisories": []
+    },
+    {
+      "name": "kiwisolver",
+      "version": "1.5.0",
+      "source": "https://pypi.org/pypi/kiwisolver/1.5.0/json",
+      "advisories": []
+    },
+    {
+      "name": "ko-speech-tools",
+      "version": "0.1.0",
+      "source": "https://pypi.org/pypi/ko-speech-tools/0.1.0/json",
+      "advisories": []
+    },
+    {
+      "name": "lazy-loader",
+      "version": "0.6",
+      "source": "https://pypi.org/pypi/lazy-loader/0.6/json",
+      "advisories": []
+    },
+    {
+      "name": "librosa",
+      "version": "0.11.0",
+      "source": "https://pypi.org/pypi/librosa/0.11.0/json",
+      "advisories": []
+    },
+    {
+      "name": "lightning",
+      "version": "2.6.6",
+      "source": "https://pypi.org/pypi/lightning/2.6.6/json",
+      "advisories": []
+    },
+    {
+      "name": "lightning-utilities",
+      "version": "0.15.3",
+      "source": "https://pypi.org/pypi/lightning-utilities/0.15.3/json",
+      "advisories": []
+    },
+    {
+      "name": "llvmlite",
+      "version": "0.47.0",
+      "source": "https://pypi.org/pypi/llvmlite/0.47.0/json",
+      "advisories": []
+    },
+    {
+      "name": "lxml",
+      "version": "6.1.1",
+      "source": "https://pypi.org/pypi/lxml/6.1.1/json",
+      "advisories": []
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.2.0",
+      "source": "https://pypi.org/pypi/markdown-it-py/4.2.0/json",
+      "advisories": []
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.10.9",
+      "source": "https://pypi.org/pypi/matplotlib/3.10.9/json",
+      "advisories": []
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "source": "https://pypi.org/pypi/mdurl/0.1.2/json",
+      "advisories": []
+    },
+    {
+      "name": "monotonic-alignment-search",
+      "version": "0.2.1",
+      "source": "https://pypi.org/pypi/monotonic-alignment-search/0.2.1/json",
+      "advisories": []
+    },
+    {
+      "name": "more-itertools",
+      "version": "11.1.0",
+      "source": "https://pypi.org/pypi/more-itertools/11.1.0/json",
+      "advisories": []
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0",
+      "source": "https://pypi.org/pypi/mpmath/1.3.0/json",
+      "advisories": []
+    },
+    {
+      "name": "msgpack",
+      "version": "1.2.4",
+      "source": "https://pypi.org/pypi/msgpack/1.2.4/json",
+      "advisories": []
+    },
+    {
+      "name": "multidict",
+      "version": "7.2.1",
+      "source": "https://pypi.org/pypi/multidict/7.2.1/json",
+      "advisories": []
+    },
+    {
+      "name": "narwhals",
+      "version": "2.22.0",
+      "source": "https://pypi.org/pypi/narwhals/2.22.0/json",
+      "advisories": []
+    },
+    {
+      "name": "networkx",
+      "version": "3.6.1",
+      "source": "https://pypi.org/pypi/networkx/3.6.1/json",
+      "advisories": []
+    },
+    {
+      "name": "nltk",
+      "version": "3.10.4",
+      "source": "https://pypi.org/pypi/nltk/3.10.4/json",
+      "advisories": []
+    },
+    {
+      "name": "num2words",
+      "version": "0.5.14",
+      "source": "https://pypi.org/pypi/num2words/0.5.14/json",
+      "advisories": []
+    },
+    {
+      "name": "numba",
+      "version": "0.65.1",
+      "source": "https://pypi.org/pypi/numba/0.65.1/json",
+      "advisories": []
+    },
+    {
+      "name": "numpy",
+      "version": "2.4.6",
+      "source": "https://pypi.org/pypi/numpy/2.4.6/json",
+      "advisories": []
+    },
+    {
+      "name": "omegaconf",
+      "version": "2.3.0",
+      "source": "https://pypi.org/pypi/omegaconf/2.3.0/json",
+      "advisories": []
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.26.0",
+      "source": "https://pypi.org/pypi/onnxruntime/1.26.0/json",
+      "advisories": []
+    },
+    {
+      "name": "opencv-python-headless",
+      "version": "4.13.0.92",
+      "source": "https://pypi.org/pypi/opencv-python-headless/4.13.0.92/json",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.2",
+      "source": "https://pypi.org/pypi/opentelemetry-api/1.45.2/json",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-exporter-http-transport",
+      "version": "0.66b2",
+      "source": "https://pypi.org/pypi/opentelemetry-exporter-http-transport/0.66b2/json",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-exporter-otlp",
+      "version": "1.45.2",
+      "source": "https://pypi.org/pypi/opentelemetry-exporter-otlp/1.45.2/json",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-common",
+      "version": "0.66b2",
+      "source": "https://pypi.org/pypi/opentelemetry-exporter-otlp-common/0.66b2/json",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-common",
+      "version": "1.45.2",
+      "source": "https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-common/1.45.2/json",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "version": "1.45.2",
+      "source": "https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-grpc/1.45.2/json",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "version": "1.45.2",
+      "source": "https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.45.2/json",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-proto",
+      "version": "1.45.2",
+      "source": "https://pypi.org/pypi/opentelemetry-proto/1.45.2/json",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "version": "1.45.2",
+      "source": "https://pypi.org/pypi/opentelemetry-sdk/1.45.2/json",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-semantic-conventions",
+      "version": "0.66b2",
+      "source": "https://pypi.org/pypi/opentelemetry-semantic-conventions/0.66b2/json",
+      "advisories": []
+    },
+    {
+      "name": "optuna",
+      "version": "4.9.0",
+      "source": "https://pypi.org/pypi/optuna/4.9.0/json",
+      "advisories": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.2",
+      "source": "https://pypi.org/pypi/packaging/26.2/json",
+      "advisories": []
+    },
+    {
+      "name": "pandas",
+      "version": "3.0.3",
+      "source": "https://pypi.org/pypi/pandas/3.0.3/json",
+      "advisories": []
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "source": "https://pypi.org/pypi/pillow/13.0.0/json",
+      "advisories": []
+    },
+    {
+      "name": "pip",
+      "version": "26.3",
+      "source": "https://pypi.org/pypi/pip/26.3/json",
+      "advisories": []
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.10.0",
+      "source": "https://pypi.org/pypi/platformdirs/4.10.0/json",
+      "advisories": []
+    },
+    {
+      "name": "pooch",
+      "version": "1.9.0",
+      "source": "https://pypi.org/pypi/pooch/1.9.0/json",
+      "advisories": []
+    },
+    {
+      "name": "primePy",
+      "version": "1.3",
+      "source": "https://pypi.org/pypi/primePy/1.3/json",
+      "advisories": []
+    },
+    {
+      "name": "propcache",
+      "version": "0.5.2",
+      "source": "https://pypi.org/pypi/propcache/0.5.2/json",
+      "advisories": []
+    },
+    {
+      "name": "protobuf",
+      "version": "6.33.6",
+      "source": "https://pypi.org/pypi/protobuf/6.33.6/json",
+      "advisories": []
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "source": "https://pypi.org/pypi/psutil/7.2.2/json",
+      "advisories": []
+    },
+    {
+      "name": "pyannote-audio",
+      "version": "4.0.4",
+      "source": "https://pypi.org/pypi/pyannote-audio/4.0.4/json",
+      "advisories": []
+    },
+    {
+      "name": "pyannote-core",
+      "version": "6.0.1",
+      "source": "https://pypi.org/pypi/pyannote-core/6.0.1/json",
+      "advisories": []
+    },
+    {
+      "name": "pyannote-database",
+      "version": "6.1.1",
+      "source": "https://pypi.org/pypi/pyannote-database/6.1.1/json",
+      "advisories": []
+    },
+    {
+      "name": "pyannote-metrics",
+      "version": "4.1",
+      "source": "https://pypi.org/pypi/pyannote-metrics/4.1/json",
+      "advisories": []
+    },
+    {
+      "name": "pyannote-pipeline",
+      "version": "4.0.0",
+      "source": "https://pypi.org/pypi/pyannote-pipeline/4.0.0/json",
+      "advisories": []
+    },
+    {
+      "name": "pyannoteai-sdk",
+      "version": "0.4.0",
+      "source": "https://pypi.org/pypi/pyannoteai-sdk/0.4.0/json",
+      "advisories": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0",
+      "source": "https://pypi.org/pypi/pycparser/3.0/json",
+      "advisories": []
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.2",
+      "source": "https://pypi.org/pypi/pyparsing/3.3.2/json",
+      "advisories": []
+    },
+    {
+      "name": "pysbd",
+      "version": "0.3.4",
+      "source": "https://pypi.org/pypi/pysbd/0.3.4/json",
+      "advisories": []
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "source": "https://pypi.org/pypi/python-dateutil/2.9.0.post0/json",
+      "advisories": []
+    },
+    {
+      "name": "python-docx",
+      "version": "1.2.0",
+      "source": "https://pypi.org/pypi/python-docx/1.2.0/json",
+      "advisories": []
+    },
+    {
+      "name": "pytorch-lightning",
+      "version": "2.6.6",
+      "source": "https://pypi.org/pypi/pytorch-lightning/2.6.6/json",
+      "advisories": []
+    },
+    {
+      "name": "pytorch-metric-learning",
+      "version": "2.9.0",
+      "source": "https://pypi.org/pypi/pytorch-metric-learning/2.9.0/json",
+      "advisories": []
+    },
+    {
+      "name": "regex",
+      "version": "2026.5.9",
+      "source": "https://pypi.org/pypi/regex/2026.5.9/json",
+      "advisories": []
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "source": "https://pypi.org/pypi/requests/2.34.2/json",
+      "advisories": []
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "source": "https://pypi.org/pypi/rich/15.0.0/json",
+      "advisories": []
+    },
+    {
+      "name": "safetensors",
+      "version": "0.7.0",
+      "source": "https://pypi.org/pypi/safetensors/0.7.0/json",
+      "advisories": []
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.9.0",
+      "source": "https://pypi.org/pypi/scikit-learn/1.9.0/json",
+      "advisories": []
+    },
+    {
+      "name": "scipy",
+      "version": "1.17.1",
+      "source": "https://pypi.org/pypi/scipy/1.17.1/json",
+      "advisories": []
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "source": "https://pypi.org/pypi/setuptools/84.2.1/json",
+      "advisories": []
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "source": "https://pypi.org/pypi/six/1.17.0/json",
+      "advisories": []
+    },
+    {
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "source": "https://pypi.org/pypi/sortedcontainers/2.4.0/json",
+      "advisories": []
+    },
+    {
+      "name": "soundfile",
+      "version": "0.13.1",
+      "source": "https://pypi.org/pypi/soundfile/0.13.1/json",
+      "advisories": []
+    },
+    {
+      "name": "soxr",
+      "version": "1.1.0",
+      "source": "https://pypi.org/pypi/soxr/1.1.0/json",
+      "advisories": []
+    },
+    {
+      "name": "standard-aifc",
+      "version": "3.13.0",
+      "source": "https://pypi.org/pypi/standard-aifc/3.13.0/json",
+      "advisories": []
+    },
+    {
+      "name": "standard-chunk",
+      "version": "3.13.0",
+      "source": "https://pypi.org/pypi/standard-chunk/3.13.0/json",
+      "advisories": []
+    },
+    {
+      "name": "standard-sunau",
+      "version": "3.13.0",
+      "source": "https://pypi.org/pypi/standard-sunau/3.13.0/json",
+      "advisories": []
+    },
+    {
+      "name": "sympy",
+      "version": "1.14.0",
+      "source": "https://pypi.org/pypi/sympy/1.14.0/json",
+      "advisories": []
+    },
+    {
+      "name": "tensorboard",
+      "version": "2.20.0",
+      "source": "https://pypi.org/pypi/tensorboard/2.20.0/json",
+      "advisories": []
+    },
+    {
+      "name": "tensorboard-data-server",
+      "version": "0.7.2",
+      "source": "https://pypi.org/pypi/tensorboard-data-server/0.7.2/json",
+      "advisories": []
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.6.0",
+      "source": "https://pypi.org/pypi/threadpoolctl/3.6.0/json",
+      "advisories": []
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.22.2",
+      "source": "https://pypi.org/pypi/tokenizers/0.22.2/json",
+      "advisories": []
+    },
+    {
+      "name": "torch",
+      "version": "2.8.0+cu128",
+      "source": "https://pypi.org/pypi/torch/2.8.0/json",
+      "advisories": [
+        {
+          "id": "GHSA-vgrw-7cvw-pwgx",
+          "aliases": [
+            "BIT-pytorch-2025-2999",
+            "CVE-2025-2999",
+            "PYSEC-2025-193"
+          ],
+          "fixed_in": [
+            "2.9.1"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-vgrw-7cvw-pwgx"
+        },
+        {
+          "id": "GHSA-rrmf-rvhw-rf47",
+          "aliases": [
+            "BIT-pytorch-2025-3000",
+            "CVE-2025-3000",
+            "PYSEC-2025-194"
+          ],
+          "fixed_in": [
+            "2.13.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-rrmf-rvhw-rf47"
+        },
+        {
+          "id": "GHSA-qfhq-4f3w-5fph",
+          "aliases": [
+            "BIT-pytorch-2025-3001",
+            "CVE-2025-3001",
+            "PYSEC-2025-195"
+          ],
+          "fixed_in": [
+            "2.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-qfhq-4f3w-5fph"
+        },
+        {
+          "id": "PYSEC-2025-206",
+          "aliases": [
+            "BIT-pytorch-2025-55554",
+            "CVE-2025-55554"
+          ],
+          "fixed_in": [
+            "2.9.0"
+          ],
+          "url": "https://osv.dev/vulnerability/PYSEC-2025-206"
+        },
+        {
+          "id": "PYSEC-2025-204",
+          "aliases": [
+            "BIT-pytorch-2025-55552",
+            "CVE-2025-55552"
+          ],
+          "fixed_in": [
+            "2.9.0"
+          ],
+          "url": "https://osv.dev/vulnerability/PYSEC-2025-204"
+        },
+        {
+          "id": "PYSEC-2026-139",
+          "aliases": [
+            "BIT-pytorch-2026-4538",
+            "CVE-2026-4538"
+          ],
+          "fixed_in": [],
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-139"
+        },
+        {
+          "id": "PYSEC-2025-203",
+          "aliases": [
+            "BIT-pytorch-2025-55551",
+            "CVE-2025-55551"
+          ],
+          "fixed_in": [
+            "2.9.0"
+          ],
+          "url": "https://osv.dev/vulnerability/PYSEC-2025-203"
+        },
+        {
+          "id": "PYSEC-2026-2286",
+          "aliases": [
+            "CVE-2026-24747",
+            "GHSA-63cw-57p8-fm3p"
+          ],
+          "fixed_in": [
+            "2.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-2286"
+        }
+      ]
+    },
+    {
+      "name": "torch-audiomentations",
+      "version": "0.12.0",
+      "source": "https://pypi.org/pypi/torch-audiomentations/0.12.0/json",
+      "advisories": []
+    },
+    {
+      "name": "torch_pitch_shift",
+      "version": "1.2.5",
+      "source": "https://pypi.org/pypi/torch_pitch_shift/1.2.5/json",
+      "advisories": []
+    },
+    {
+      "name": "torchaudio",
+      "version": "2.8.0+cu128",
+      "source": "https://pypi.org/pypi/torchaudio/2.8.0/json",
+      "advisories": []
+    },
+    {
+      "name": "torchcodec",
+      "version": "0.7.0",
+      "source": "https://pypi.org/pypi/torchcodec/0.7.0/json",
+      "advisories": []
+    },
+    {
+      "name": "torchmetrics",
+      "version": "1.9.0",
+      "source": "https://pypi.org/pypi/torchmetrics/1.9.0/json",
+      "advisories": []
+    },
+    {
+      "name": "torchvision",
+      "version": "0.23.0+cu128",
+      "source": "https://pypi.org/pypi/torchvision/0.23.0/json",
+      "advisories": []
+    },
+    {
+      "name": "tqdm",
+      "version": "4.67.3",
+      "source": "https://pypi.org/pypi/tqdm/4.67.3/json",
+      "advisories": []
+    },
+    {
+      "name": "transformers",
+      "version": "4.57.6",
+      "source": "https://pypi.org/pypi/transformers/4.57.6/json",
+      "advisories": [
+        {
+          "id": "GHSA-69w3-r845-3855",
+          "aliases": [
+            "CVE-2026-1839",
+            "PYSEC-2026-2288"
+          ],
+          "fixed_in": [
+            "5.0.0rc3"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-69w3-r845-3855"
+        },
+        {
+          "id": "GHSA-29pf-2h5f-8g72",
+          "aliases": [
+            "CVE-2026-4372",
+            "PYSEC-2026-2289"
+          ],
+          "fixed_in": [
+            "5.3.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-29pf-2h5f-8g72"
+        },
+        {
+          "id": "GHSA-fgcw-684q-jj6r",
+          "aliases": [
+            "CVE-2026-5241",
+            "PYSEC-2026-2290"
+          ],
+          "fixed_in": [
+            "5.5.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-fgcw-684q-jj6r"
+        },
+        {
+          "id": "GHSA-x9r9-c232-4q39",
+          "aliases": [
+            "CVE-2026-80047"
+          ],
+          "fixed_in": [],
+          "url": "https://osv.dev/vulnerability/GHSA-x9r9-c232-4q39"
+        },
+        {
+          "id": "GHSA-xrqw-3rrv-vx5w",
+          "aliases": [
+            "CVE-2026-9856"
+          ],
+          "fixed_in": [
+            "5.10.0"
+          ],
+          "url": "https://osv.dev/vulnerability/GHSA-xrqw-3rrv-vx5w"
+        },
+        {
+          "id": "PYSEC-2025-217",
+          "aliases": [
+            "CVE-2025-14929"
+          ],
+          "fixed_in": [],
+          "url": "https://osv.dev/vulnerability/PYSEC-2025-217"
+        }
+      ]
+    },
+    {
+      "name": "typeguard",
+      "version": "4.5.2",
+      "source": "https://pypi.org/pypi/typeguard/4.5.2/json",
+      "advisories": []
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.15.0",
+      "source": "https://pypi.org/pypi/typing_extensions/4.15.0/json",
+      "advisories": []
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.2",
+      "source": "https://pypi.org/pypi/tzdata/2026.2/json",
+      "advisories": []
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "source": "https://pypi.org/pypi/urllib3/2.8.0/json",
+      "advisories": []
+    },
+    {
+      "name": "whisperx",
+      "version": "3.8.6",
+      "source": "https://pypi.org/pypi/whisperx/3.8.6/json",
+      "advisories": []
+    },
+    {
+      "name": "yarl",
+      "version": "1.25.1",
+      "source": "https://pypi.org/pypi/yarl/1.25.1/json",
+      "advisories": []
+    }
+  ]
+}

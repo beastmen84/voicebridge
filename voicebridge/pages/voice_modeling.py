@@ -1,4 +1,3 @@
-import threading
 from pathlib import Path
 
 from PySide6.QtCore import Qt
@@ -23,6 +22,7 @@ from voicebridge.app_paths import (
     local_tts_mel_stats_path,
     local_tts_mel_stats_ready,
 )
+from voicebridge.background_jobs import BackgroundThread
 from voicebridge.constants import STT_DEVICE_BY_LABEL, STT_DEVICE_LABEL_BY_KEY, STT_DEVICE_LABELS
 from voicebridge.ui.helpers import open_path
 from voicebridge.ui.widgets import Card, FilePicker
@@ -346,7 +346,7 @@ class VoiceModelingWorkflowMixin:
         self.voice_modeling_preflight_label.setText(
             self.voice_modeling_text("Checking Voice Modeling prerequisites...")
         )
-        threading.Thread(
+        BackgroundThread(
             target=self.refresh_voice_modeling_preflight_worker,
             args=(snapshot, export_info, output_dir, resume_checkpoint, device),
             daemon=True,
@@ -445,7 +445,7 @@ class VoiceModelingWorkflowMixin:
             self.voice_modeling_text("Downloading XTTS-v2 training assets...")
         )
         self.update_voice_modeling_dvae_status()
-        threading.Thread(target=self.xtts_dvae_download_worker, daemon=True).start()
+        BackgroundThread(target=self.xtts_dvae_download_worker, daemon=True).start()
 
     def xtts_dvae_download_worker(self) -> None:
         try:

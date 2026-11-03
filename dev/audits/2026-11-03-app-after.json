@@ -1,0 +1,333 @@
+{
+  "checked_at": "2026-11-03T13:09:26.241908+00:00",
+  "scope": "PyPI package advisories; presence does not prove application reachability; native libraries excluded",
+  "package_count": 54,
+  "affected_packages": 0,
+  "query_errors": 0,
+  "packages": [
+    {
+      "name": "PySide6",
+      "version": "6.12.0",
+      "source": "https://pypi.org/pypi/PySide6/6.12.0/json",
+      "advisories": []
+    },
+    {
+      "name": "PySide6_Addons",
+      "version": "6.12.0",
+      "source": "https://pypi.org/pypi/PySide6_Addons/6.12.0/json",
+      "advisories": []
+    },
+    {
+      "name": "PySide6_Essentials",
+      "version": "6.12.0",
+      "source": "https://pypi.org/pypi/PySide6_Essentials/6.12.0/json",
+      "advisories": []
+    },
+    {
+      "name": "PySide6_Pdf",
+      "version": "6.12.0.140",
+      "source": "https://pypi.org/pypi/PySide6_Pdf/6.12.0.140/json",
+      "advisories": []
+    },
+    {
+      "name": "PySide6_WebEngine",
+      "version": "6.12.0.140",
+      "source": "https://pypi.org/pypi/PySide6_WebEngine/6.12.0.140/json",
+      "advisories": []
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "source": "https://pypi.org/pypi/PyYAML/6.0.3/json",
+      "advisories": []
+    },
+    {
+      "name": "Pygments",
+      "version": "2.20.0",
+      "source": "https://pypi.org/pypi/Pygments/2.20.0/json",
+      "advisories": []
+    },
+    {
+      "name": "aiohappyeyeballs",
+      "version": "2.6.2",
+      "source": "https://pypi.org/pypi/aiohappyeyeballs/2.6.2/json",
+      "advisories": []
+    },
+    {
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "source": "https://pypi.org/pypi/aiohttp/3.14.5/json",
+      "advisories": []
+    },
+    {
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "source": "https://pypi.org/pypi/aiosignal/1.4.0/json",
+      "advisories": []
+    },
+    {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "source": "https://pypi.org/pypi/altgraph/0.17.5/json",
+      "advisories": []
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "source": "https://pypi.org/pypi/attrs/26.1.0/json",
+      "advisories": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.10.23",
+      "source": "https://pypi.org/pypi/certifi/2026.10.23/json",
+      "advisories": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.0.0",
+      "source": "https://pypi.org/pypi/cffi/2.0.0/json",
+      "advisories": []
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "source": "https://pypi.org/pypi/colorama/0.4.6/json",
+      "advisories": []
+    },
+    {
+      "name": "edge-tts",
+      "version": "7.3.1",
+      "source": "https://pypi.org/pypi/edge-tts/7.3.1/json",
+      "advisories": []
+    },
+    {
+      "name": "flatbuffers",
+      "version": "25.12.19",
+      "source": "https://pypi.org/pypi/flatbuffers/25.12.19/json",
+      "advisories": []
+    },
+    {
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "source": "https://pypi.org/pypi/frozenlist/1.8.0/json",
+      "advisories": []
+    },
+    {
+      "name": "idna",
+      "version": "3.18",
+      "source": "https://pypi.org/pypi/idna/3.18/json",
+      "advisories": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.0",
+      "source": "https://pypi.org/pypi/iniconfig/2.3.0/json",
+      "advisories": []
+    },
+    {
+      "name": "langdetect",
+      "version": "1.0.9",
+      "source": "https://pypi.org/pypi/langdetect/1.0.9/json",
+      "advisories": []
+    },
+    {
+      "name": "lxml",
+      "version": "6.1.1",
+      "source": "https://pypi.org/pypi/lxml/6.1.1/json",
+      "advisories": []
+    },
+    {
+      "name": "multidict",
+      "version": "7.2.1",
+      "source": "https://pypi.org/pypi/multidict/7.2.1/json",
+      "advisories": []
+    },
+    {
+      "name": "networkx",
+      "version": "3.7",
+      "source": "https://pypi.org/pypi/networkx/3.7/json",
+      "advisories": []
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.4",
+      "source": "https://pypi.org/pypi/numpy/2.5.4/json",
+      "advisories": []
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.31.1",
+      "source": "https://pypi.org/pypi/onnxruntime/1.31.1/json",
+      "advisories": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.2",
+      "source": "https://pypi.org/pypi/packaging/26.2/json",
+      "advisories": []
+    },
+    {
+      "name": "pefile",
+      "version": "2024.8.26",
+      "source": "https://pypi.org/pypi/pefile/2024.8.26/json",
+      "advisories": []
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "source": "https://pypi.org/pypi/pillow/13.0.0/json",
+      "advisories": []
+    },
+    {
+      "name": "pip",
+      "version": "26.3",
+      "source": "https://pypi.org/pypi/pip/26.3/json",
+      "advisories": []
+    },
+    {
+      "name": "pluggy",
+      "version": "1.6.0",
+      "source": "https://pypi.org/pypi/pluggy/1.6.0/json",
+      "advisories": []
+    },
+    {
+      "name": "propcache",
+      "version": "0.5.2",
+      "source": "https://pypi.org/pypi/propcache/0.5.2/json",
+      "advisories": []
+    },
+    {
+      "name": "protobuf",
+      "version": "7.36.2",
+      "source": "https://pypi.org/pypi/protobuf/7.36.2/json",
+      "advisories": []
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "source": "https://pypi.org/pypi/psutil/7.2.2/json",
+      "advisories": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0",
+      "source": "https://pypi.org/pypi/pycparser/3.0/json",
+      "advisories": []
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "source": "https://pypi.org/pypi/pyinstaller/6.22.3/json",
+      "advisories": []
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.9",
+      "source": "https://pypi.org/pypi/pyinstaller-hooks-contrib/2026.9/json",
+      "advisories": []
+    },
+    {
+      "name": "pymupdf",
+      "version": "2.1",
+      "source": "https://pypi.org/pypi/pymupdf/2.1/json",
+      "advisories": []
+    },
+    {
+      "name": "pymupdf4llm",
+      "version": "2.1",
+      "source": "https://pypi.org/pypi/pymupdf4llm/2.1/json",
+      "advisories": []
+    },
+    {
+      "name": "pymupdf_layout",
+      "version": "2.1",
+      "source": "https://pypi.org/pypi/pymupdf_layout/2.1/json",
+      "advisories": []
+    },
+    {
+      "name": "pypdf",
+      "version": "6.21.4",
+      "source": "https://pypi.org/pypi/pypdf/6.21.4/json",
+      "advisories": []
+    },
+    {
+      "name": "pytesseract",
+      "version": "0.3.13",
+      "source": "https://pypi.org/pypi/pytesseract/0.3.13/json",
+      "advisories": []
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "source": "https://pypi.org/pypi/pytest/9.2.0/json",
+      "advisories": []
+    },
+    {
+      "name": "python-docx",
+      "version": "1.2.0",
+      "source": "https://pypi.org/pypi/python-docx/1.2.0/json",
+      "advisories": []
+    },
+    {
+      "name": "pywin32",
+      "version": "312",
+      "source": "https://pypi.org/pypi/pywin32/312/json",
+      "advisories": []
+    },
+    {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "source": "https://pypi.org/pypi/pywin32-ctypes/0.2.3/json",
+      "advisories": []
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.3",
+      "source": "https://pypi.org/pypi/ruff/0.17.3/json",
+      "advisories": []
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "source": "https://pypi.org/pypi/setuptools/84.2.1/json",
+      "advisories": []
+    },
+    {
+      "name": "shiboken6",
+      "version": "6.12.0",
+      "source": "https://pypi.org/pypi/shiboken6/6.12.0/json",
+      "advisories": []
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "source": "https://pypi.org/pypi/six/1.17.0/json",
+      "advisories": []
+    },
+    {
+      "name": "sounddevice",
+      "version": "0.5.6",
+      "source": "https://pypi.org/pypi/sounddevice/0.5.6/json",
+      "advisories": []
+    },
+    {
+      "name": "tabulate",
+      "version": "0.10.0",
+      "source": "https://pypi.org/pypi/tabulate/0.10.0/json",
+      "advisories": []
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.15.0",
+      "source": "https://pypi.org/pypi/typing_extensions/4.15.0/json",
+      "advisories": []
+    },
+    {
+      "name": "yarl",
+      "version": "1.25.1",
+      "source": "https://pypi.org/pypi/yarl/1.25.1/json",
+      "advisories": []
+    }
+  ]
+}

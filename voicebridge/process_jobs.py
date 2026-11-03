@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from voicebridge.background_jobs import managed_popen
+
 STATUS_PREFIX = "STATUS: "
 PROGRESS_PREFIX = "PROGRESS: "
 
@@ -72,8 +74,9 @@ def run_worker_process_job(
 ) -> WorkerProcessResult:
     recent_output: list[str] = []
     creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-    process = popen_factory(
+    process = managed_popen(
         list(command),
+        popen_factory=popen_factory,
         cwd=str(cwd) if cwd is not None else None,
         stdin=stdin,
         stdout=subprocess.PIPE,

@@ -2,7 +2,6 @@ import os
 import re
 import subprocess
 import tempfile
-import threading
 from contextlib import suppress
 from pathlib import Path
 
@@ -25,6 +24,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
+from voicebridge.background_jobs import BackgroundThread, managed_popen
 from voicebridge.constants import (
     BURN_QUALITY_AUTO,
     BURN_QUALITY_AUTO_LABEL,
@@ -421,7 +421,7 @@ class SubtitlesWorkflowMixin:
         self.update_tts_button_state()
         self.update_audio_cleanup_button_state()
         self.update_video_cleanup_button_state()
-        threading.Thread(
+        BackgroundThread(
             target=self.video_subtitle_worker,
             args=(mode, str(ffmpeg), media_path, srt_path, output_path, burn_quality, subtitle_style),
             daemon=True,
@@ -551,7 +551,7 @@ class SubtitlesWorkflowMixin:
         recent_output = []
         last_progress_percent = -1
         creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-        process = subprocess.Popen(
+        process = managed_popen(
             command,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,

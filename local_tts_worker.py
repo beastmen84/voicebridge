@@ -25,6 +25,7 @@ from voicebridge.tts_text import (
     normalize_tts_text as shared_normalize_tts_text,
 )
 from voicebridge.tts_timeline import write_local_tts_chunk_timeline
+from voicebridge.voice_modeling import XTTS_ASSET_BASE_URL, XTTS_BASE_MODEL_SHA256, download_file_to_path
 
 DEFAULT_XTTS_MODEL = "tts_models/multilingual/multi-dataset/xtts_v2"
 XTTS_MODEL_CACHE_NAME = "tts_models--multilingual--multi-dataset--xtts_v2"
@@ -66,6 +67,7 @@ def configure_model_cache(model_root):
     os.environ["TTS_HOME"] = str(tts_home)
     os.environ["COQUI_TTS_HOME"] = str(tts_home)
     os.environ["HF_HOME"] = str(huggingface_home)
+    os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
 
 
 def xtts_model_cache_dir(model_dir):
@@ -283,7 +285,12 @@ def load_xtts_model(args, device):
     model_dir = Path(args.model_dir or (project_root() / "models" / "coqui")).resolve()
     if not xtts_model_ready(model_dir):
         raise ValueError("XTTS-v2 model is not downloaded yet. Use Download XTTS-v2 before Local TTS generation.")
-    return tts_api(args.model).to(device)
+    cache_dir = xtts_model_cache_dir(model_dir)
+    return tts_api(
+        model_path=xtts_tts_api_model_path(cache_dir / "model.pth"),
+        config_path=str(cache_dir / "config.json"),
+        progress_bar=False,
+    ).to(device)
 
 
 def download_xtts_model(args):
@@ -296,13 +303,8 @@ def download_xtts_model(args):
             "XTTS-v2 requires acceptance of the non-commercial Coqui Public Model License before download."
         )
 
-    try:
-        model_manager_module = load_optional_module("TTS.utils.manage")
-    except ImportError as exc:
-        raise RuntimeError(
-            "The local TTS runtime is missing coqui-tts. Install it in the ML environment with "
-            "`.venv-ml\\Scripts\\python.exe -m pip install coqui-tts`."
-        ) from exc
+    if args.model != DEFAULT_XTTS_MODEL:
+        raise ValueError("Only the validated XTTS-v2 base model can be downloaded by this worker.")
 
     progress(2)
     if xtts_model_ready(model_dir):
@@ -311,8 +313,17 @@ def download_xtts_model(args):
         return
 
     status("Downloading XTTS-v2 model. This can take several minutes...")
-    manager = model_manager_module.ModelManager(output_prefix=model_dir, progress_bar=False)
-    manager.download_model(args.model)
+    cache_dir = xtts_model_cache_dir(model_dir)
+    for index, (filename, expected_hash) in enumerate(XTTS_BASE_MODEL_SHA256.items()):
+        status(f"Downloading and verifying XTTS-v2 {filename}...")
+        download_file_to_path(
+            f"{XTTS_ASSET_BASE_URL}/{filename}?download=true",
+            cache_dir / filename,
+            expected_sha256=expected_hash,
+            progress_callback=lambda percent, part=index: progress(
+                2 + (part + percent / 100) * 98 / len(XTTS_BASE_MODEL_SHA256)
+            ),
+        )
     if args.accept_license:
         write_xtts_terms_agreement(model_dir)
     if not xtts_model_ready(model_dir):

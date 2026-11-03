@@ -20,9 +20,13 @@ function Invoke-RobocopyChecked {
     if (!(Test-Path $Source)) {
         throw "Source not found: $Source"
     }
-
-    $args = @($Source, $Destination, "/MIR") + $ExtraArgs
-    & robocopy @args | Out-Host
+    $resolvedBundle = [IO.Path]::GetFullPath($bundleDir).TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
+    $resolvedDestination = [IO.Path]::GetFullPath($Destination)
+    if (-not $resolvedDestination.StartsWith($resolvedBundle, [StringComparison]::OrdinalIgnoreCase)) {
+        throw "Refusing to mirror outside the application bundle: $resolvedDestination"
+    }
+    $args = @($Source, $Destination, "/MIR", "/R:2", "/W:1", "/NFL", "/NDL", "/NP") + $ExtraArgs
+    & robocopy @args
     if ($LASTEXITCODE -ge 8) {
         throw "Robocopy failed copying '$Source' to '$Destination'. Exit code: $LASTEXITCODE"
     }
@@ -42,9 +46,19 @@ if (-not $ModelsOnly) {
     $workerPackageDir = Join-Path $bundleDir "voicebridge"
     New-Item -ItemType Directory -Path $workerPackageDir -Force | Out-Null
     Copy-Item -Path (Join-Path $PSScriptRoot "voicebridge\__init__.py") -Destination $workerPackageDir -Force
-    Copy-Item -Path (Join-Path $PSScriptRoot "voicebridge\video_anomalies.py") -Destination $workerPackageDir -Force
+    $workerSupportModules = @(
+        "app_paths", "app_settings", "atomic_json", "background_jobs", "file_checks", "json_schemas", "languages",
+        "local_tts_presets", "modeling_datasets", "modeling_prompt_generator", "stt_preflight", "tts_text",
+        "tts_timeline", "version", "video_anomalies", "voice_modeling", "voice_profiles"
+    )
+    foreach ($moduleName in $workerSupportModules) {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot "voicebridge\$moduleName.py") -Destination $workerPackageDir -Force
+    }
     Copy-Item -Path (Join-Path $PSScriptRoot "requirements-stt.txt") -Destination $bundleDir -Force
     Copy-Item -Path (Join-Path $PSScriptRoot "requirements-local-tts.txt") -Destination $bundleDir -Force
+    $bundleConstraintsDir = Join-Path $bundleDir "constraints"
+    New-Item -ItemType Directory -Path $bundleConstraintsDir -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot "constraints\ml.txt") -Destination $bundleConstraintsDir -Force
     Copy-Item -Path (Join-Path $PSScriptRoot "README.md") -Destination $bundleDir -Force
     Copy-Item -Path (Join-Path $PSScriptRoot "CHANGELOG.md") -Destination $bundleDir -Force
     Copy-Item -Path (Join-Path $PSScriptRoot "CONTRIBUTING.md") -Destination $bundleDir -Force
@@ -71,13 +85,24 @@ if (-not $ModelsOnly) {
     }
 
     $portablePython = Join-Path $bundleDir $runtimeName
-    Invoke-RobocopyChecked -Source $pythonHome -Destination $portablePython -ExtraArgs @("/XD", "__pycache__", "/XF", "*.pyc")
+    # Do not purge the ML site-packages while mirroring the base interpreter.
+    Invoke-RobocopyChecked -Source $pythonHome -Destination $portablePython -ExtraArgs @(
+        "/XD", "__pycache__", "site-packages", "share", "/XF", "*.pyc"
+    )
     Invoke-RobocopyChecked -Source (Join-Path $runtimeVenv "Lib\site-packages") -Destination (Join-Path $portablePython "Lib\site-packages") -ExtraArgs @("/XD", "__pycache__", "/XF", "*.pyc")
 
     $sttShare = Join-Path $runtimeVenv "share"
     if (Test-Path $sttShare) {
         Invoke-RobocopyChecked -Source $sttShare -Destination (Join-Path $portablePython "share") -ExtraArgs @("/XD", "__pycache__", "/XF", "*.pyc")
     }
+    $mediaBinary = Get-ChildItem -LiteralPath (Join-Path $runtimeVenv "Lib\site-packages\imageio_ffmpeg\binaries") -Filter "ffmpeg*.exe" |
+        Select-Object -First 1
+    if ($null -eq $mediaBinary) {
+        throw "Bundled FFmpeg executable not found in the ML runtime."
+    }
+    $bundleMediaDir = Join-Path $bundleDir ".stt-bin"
+    New-Item -ItemType Directory -Path $bundleMediaDir -Force | Out-Null
+    Copy-Item -LiteralPath $mediaBinary.FullName -Destination (Join-Path $bundleMediaDir "ffmpeg.exe") -Force
 }
 
 if ($ModelsOnly -or $IncludeModels) {
@@ -86,18 +111,6 @@ if ($ModelsOnly -or $IncludeModels) {
         throw "Models folder not found. Run prepare_stt_models.py first: $modelsDir"
     }
     Invoke-RobocopyChecked -Source $modelsDir -Destination (Join-Path $bundleDir "models")
-}
-
-if ($RuntimeOnly -or (-not $ModelsOnly -and -not $IncludeModels)) {
-    $bundledModelsDir = Join-Path $bundleDir "models"
-    if (Test-Path $bundledModelsDir) {
-        $resolvedBundle = (Resolve-Path $bundleDir).Path
-        $resolvedModels = (Resolve-Path $bundledModelsDir).Path
-        if (-not $resolvedModels.StartsWith($resolvedBundle, [System.StringComparison]::OrdinalIgnoreCase)) {
-            throw "Refusing to delete models outside bundle folder: $resolvedModels"
-        }
-        Remove-Item -LiteralPath $resolvedModels -Recurse -Force
-    }
 }
 
 Write-Host "Offline ML bundle synchronized: $bundleDir"

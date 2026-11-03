@@ -4,7 +4,7 @@
 
 VoiceBridge e' un'app desktop Windows per trasformare documenti in audio, trascrivere audio/video, creare sottotitoli e fare piccoli interventi di cleanup su audio e video.
 
-Versione corrente: `1.0.3`.
+Versione corrente: `1.0.4`.
 
 La guida utente stampabile e' in [Manual.it.html](Manual.it.html) e [Manual.en.html](Manual.en.html), con switch in testa tra Italiano e English.
 
@@ -79,6 +79,7 @@ VoiceBridge e' progettata come app desktop locale: documenti, audio, video, prof
 
 - Edge TTS usa il servizio online Microsoft Edge TTS: il testo da sintetizzare viene inviato al servizio remoto.
 - STT, Local TTS, Voice Modeling, Audio Cleanup e Video Cleanup lavorano localmente quando runtime, modelli e strumenti richiesti sono gia' disponibili.
+- I worker STT disabilitano le metriche Pyannote/OpenTelemetry; i worker di sintesi e preparazione modelli disabilitano la telemetria Hugging Face.
 - Download di modelli e asset opzionali possono contattare sorgenti remote come Hugging Face, Coqui o repository dei rispettivi pacchetti.
 - I profili vocali, i dataset di modeling e gli output generati possono contenere dati personali o biometrici vocali. Non committarli e non pubblicarli.
 - Dopo un training XTTS completato, VoiceBridge mantiene il modello utilizzabile in `inference_model`, archivia i log in `logs\voice_modeling` e rimuove i checkpoint intermedi in `run\training` per evitare accumuli da molti GB.
@@ -97,7 +98,7 @@ L'app principale usa la venv `.venv`.
 ```powershell
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip install pyinstaller
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
 OCR opzionale:
@@ -117,6 +118,12 @@ py -3.13 -m venv .venv-ml
 Gli snapshot in `dev\venv-snapshots` sono solo freeze di audit/ripristino dell'ambiente ML usato in sviluppo.
 Non sono requirements ufficiali di installazione: i file di installazione restano `requirements-stt.txt` e
 `requirements-local-tts.txt`.
+
+I requirements usano `constraints/app.txt` e `constraints/ml.txt` per fissare le versioni verificate.
+Il runtime ML mantiene Torch 2.8 e Transformers 4.57 per i vincoli di WhisperX 3.8.6: restano advisory
+di sicurezza upstream per questi due pacchetti. Usare solo modelli e checkpoint fidati; l'audit aggiornato e'
+in `dev/audits`. Prima di installare i requirements ML, installare Torch, torchaudio e torchvision
+nella variante CPU/CUDA adatta al computer; i vincoli accettano anche i suffissi CUDA delle versioni fissate.
 
 Preparazione modelli STT:
 
@@ -175,6 +182,14 @@ Build completo pulito:
 ```powershell
 .\build_exe.ps1 -Clean
 ```
+
+Anche con `-Clean`, la build preserva runtime, modelli eventualmente inclusi, profili vocali,
+dataset, modelli addestrati e log. Se il ripristino non riesce, i dati restano in `dist/.preserve-stt-*`.
+Le build standard non copiano nuovi modelli e non cancellano quelli gia' inclusi.
+Preparare una distribuzione pubblica in una copia separata e priva di dati personali.
+
+Il runtime FFmpeg viene sincronizzato dalla versione fissata di `imageio-ffmpeg` durante
+`sync_stt_bundle.ps1`; non mantenere manualmente una copia piu' vecchia in `.stt-bin`.
 
 Il README, `Manual.it.html`, `Manual.en.html`, `VERSION`, la licenza e `THIRD_PARTY_LICENSES` vengono copiati nella cartella `dist\VoiceBridge` durante la build.
 

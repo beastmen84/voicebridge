@@ -2,7 +2,6 @@ import os
 import re
 import subprocess
 import tempfile
-import threading
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer, QUrl
@@ -26,6 +25,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from voicebridge.background_jobs import BackgroundThread, managed_popen
 from voicebridge.constants import (
     AUDIO_CLEANUP_ACTION_BY_LABEL,
     AUDIO_CLEANUP_FADE_LABEL,
@@ -159,7 +159,7 @@ class AudioCleanupWorkflowMixin:
         self.audio_cleanup_waveform_scroll.setValue(0)
         self.audio_cleanup_waveform_zoom_combo.setEnabled(False)
         self.audio_cleanup_waveform_scroll.setEnabled(False)
-        threading.Thread(
+        BackgroundThread(
             target=self.audio_cleanup_waveform_worker,
             args=(generation, str(ffmpeg), str(audio_path), float(duration)),
             daemon=True,
@@ -856,7 +856,7 @@ class AudioCleanupWorkflowMixin:
         self.update_stt_button_state()
         self.update_video_subtitle_button_state()
         self.update_video_cleanup_button_state()
-        threading.Thread(
+        BackgroundThread(
             target=self.audio_cleanup_worker,
             args=(str(ffmpeg), input_path, output_path, changes, duration),
             daemon=True,
@@ -981,7 +981,7 @@ class AudioCleanupWorkflowMixin:
         recent_output = []
         last_progress_percent = -1.0
         creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-        process = subprocess.Popen(
+        process = managed_popen(
             command,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,

@@ -1,4 +1,3 @@
-import json
 import re
 from datetime import UTC, datetime
 from pathlib import Path
@@ -7,6 +6,7 @@ from uuid import uuid4
 
 from voicebridge.app_paths import external_base_dir
 from voicebridge.app_settings import app_config_dir
+from voicebridge.atomic_json import atomic_write_json, read_json_file
 from voicebridge.file_checks import required_file_issue
 from voicebridge.json_schemas import VOICE_PROFILES_JSON_KIND, app_json_version_supported, with_schema_metadata
 from voicebridge.languages import LANGUAGE_NAMES
@@ -283,9 +283,8 @@ def normalized_voice_profile(value: Any) -> VoiceProfile | None:
 def load_voice_profiles(path: Path | None = None) -> list[VoiceProfile]:
     config_path = path or voice_profiles_config_path()
     try:
-        with config_path.open("r", encoding="utf-8") as config_file:
-            data = json.load(config_file)
-    except (OSError, json.JSONDecodeError):
+        data = read_json_file(config_path)
+    except (OSError, ValueError):
         return []
 
     if isinstance(data, dict) and not app_json_version_supported(data, kind=VOICE_PROFILES_JSON_KIND):
@@ -303,7 +302,5 @@ def load_voice_profiles(path: Path | None = None) -> list[VoiceProfile]:
 
 def save_voice_profiles(profiles: list[VoiceProfile], path: Path | None = None) -> None:
     config_path = path or voice_profiles_config_path()
-    config_path.parent.mkdir(parents=True, exist_ok=True)
     data = with_schema_metadata({"profiles": profiles}, VOICE_PROFILES_JSON_KIND)
-    with config_path.open("w", encoding="utf-8") as config_file:
-        json.dump(data, config_file, indent=2, ensure_ascii=False)
+    atomic_write_json(config_path, data)

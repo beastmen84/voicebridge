@@ -1,0 +1,6 @@
+{
+  "bundled_runtime": true,
+  "pyannote_metrics_enabled": false,
+  "otel_sdk_disabled": true,
+  "initial_metrics_preference_overridden_in_worker_only": true
+}

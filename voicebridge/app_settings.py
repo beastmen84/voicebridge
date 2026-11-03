@@ -1,9 +1,11 @@
 import json
+import logging
 import os
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from voicebridge.atomic_json import atomic_write_json, read_json_file
 from voicebridge.json_schemas import (
     MODELING_DATASETS_JSON_KIND,
     SETTINGS_JSON_KIND,
@@ -57,9 +59,8 @@ def _file_timestamp() -> str:
 
 def _read_json(path: Path) -> tuple[Any, str | None]:
     try:
-        with path.open("r", encoding="utf-8") as config_file:
-            return json.load(config_file), None
-    except json.JSONDecodeError:
+        return read_json_file(path), None
+    except ValueError:
         return None, "invalid-json"
     except OSError:
         return None, "unreadable"
@@ -90,10 +91,9 @@ def _archive_with_action(path: Path, reason: str, actions: list[str]) -> None:
 
 def _write_json_file(path: Path, data: dict[str, Any]) -> bool:
     try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("w", encoding="utf-8") as config_file:
-            json.dump(data, config_file, indent=2, ensure_ascii=False)
-    except OSError:
+        atomic_write_json(path, data)
+    except (OSError, ValueError):
+        logging.getLogger(__name__).exception("Could not save configuration: %s", path)
         return False
     return True
 
@@ -156,8 +156,7 @@ def cleanup_app_config_on_startup() -> list[str]:
             _archive_with_action(settings_path, "unsupported-version", actions)
         else:
             settings_data = settings_value
-            if app_json_metadata_needs_refresh(settings_data, SETTINGS_JSON_KIND):
-                save_app_settings(settings_data)
+            if app_json_metadata_needs_refresh(settings_data, SETTINGS_JSON_KIND) and save_app_settings(settings_data):
                 actions.append("updated settings.json schema metadata")
 
     for config_name, (kind, collection_key) in VERSIONED_CONFIG_SPECS.items():
@@ -188,8 +187,8 @@ def cleanup_app_config_on_startup() -> list[str]:
             if merged_short_names:
                 settings_data["preferred_voice_short_names"] = merged_short_names
             settings_data["version"] = SETTINGS_VERSION
-            save_app_settings(settings_data)
-            _archive_with_action(legacy_path, "migrated", actions)
+            if save_app_settings(settings_data):
+                _archive_with_action(legacy_path, "migrated", actions)
 
     for config_path in config_dir.glob("*.json"):
         if config_path.name not in KNOWN_CONFIG_FILES:
@@ -200,9 +199,8 @@ def cleanup_app_config_on_startup() -> list[str]:
 
 def load_app_settings() -> Settings:
     try:
-        with settings_config_path().open("r", encoding="utf-8") as config_file:
-            data = json.load(config_file)
-    except (OSError, json.JSONDecodeError):
+        data = read_json_file(settings_config_path())
+    except (OSError, ValueError):
         data = {}
 
     settings = data if isinstance(data, dict) and app_json_version_supported(data, kind=SETTINGS_JSON_KIND) else {}
@@ -219,15 +217,11 @@ def load_app_settings() -> Settings:
     return settings
 
 
-def save_app_settings(settings: Settings) -> None:
+def save_app_settings(settings: Settings) -> bool:
     clean_settings = dict(settings)
     clean_settings["version"] = SETTINGS_VERSION
     clean_settings = with_schema_metadata(clean_settings, SETTINGS_JSON_KIND)
-    try:
-        config_path = settings_config_path()
-        _write_json_file(config_path, clean_settings)
-    except OSError:
-        pass
+    return _write_json_file(settings_config_path(), clean_settings)
 
 
 def load_preferred_voice_short_names() -> set[str]:

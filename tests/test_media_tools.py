@@ -85,7 +85,7 @@ def test_probe_video_info_counts_frames_with_ffmpeg(monkeypatch: pytest.MonkeyPa
             return subprocess.CompletedProcess(command, 0, "", "frame= 7174 fps=0.0 q=-1.0 Lsize=N/A\n")
         raise AssertionError(f"Unexpected command: {command}")
 
-    monkeypatch.setattr("voicebridge.media_tools.subprocess.run", fake_run)
+    monkeypatch.setattr("voicebridge.media_tools.managed_run", fake_run)
 
     info = probe_video_info("C:/tools/ffmpeg.exe", "source.mp4")
 

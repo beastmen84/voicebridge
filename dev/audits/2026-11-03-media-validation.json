@@ -1,0 +1,26 @@
+{
+  "transcript_contains_expected_text": true,
+  "xtts_duration": 4.54,
+  "burn": {
+    "width": 320,
+    "height": 240,
+    "bitrate_kbps": 8,
+    "duration_seconds": 4.0,
+    "fps": 25.0,
+    "frame_count": 100,
+    "has_audio": true
+  },
+  "embed": {
+    "width": 320,
+    "height": 240,
+    "bitrate_kbps": 80,
+    "duration_seconds": 4.02,
+    "fps": 25.0,
+    "frame_count": 100,
+    "has_audio": true
+  },
+  "audio_remove": 29.46,
+  "audio_silence": 30.46,
+  "audio_fade": 30.46,
+  "ocr": "Tesseract OCR is not installed or is not available in PATH. Download the Windows installer from https://github.com/UB-Mannheim/tesseract/wiki."
+}

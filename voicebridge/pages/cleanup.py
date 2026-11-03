@@ -2,7 +2,6 @@ import json
 import os
 import subprocess
 import tempfile
-import threading
 from contextlib import suppress
 from pathlib import Path
 
@@ -28,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 from voicebridge.app_paths import ml_python_path, video_anomaly_worker_path
+from voicebridge.background_jobs import BackgroundThread, managed_popen
 from voicebridge.constants import (
     BURN_QUALITY_AUTO,
     BURN_QUALITY_AUTO_LABEL,
@@ -393,7 +393,7 @@ class VideoCleanupWorkflowMixin:
             self.cleanup_filmstrip_list.clear()
         self.cleanup_filmstrip_status.setText(self.video_cleanup_text("Loading frame review..."))
         self.update_video_cleanup_button_state()
-        threading.Thread(
+        BackgroundThread(
             target=self.video_cleanup_review_worker,
             args=(generation, str(ffmpeg), media_path),
             daemon=True,
@@ -803,7 +803,7 @@ class VideoCleanupWorkflowMixin:
         self.update_stt_button_state()
         self.update_video_subtitle_button_state()
         self.update_audio_cleanup_button_state()
-        threading.Thread(
+        BackgroundThread(
             target=self.video_cleanup_detect_worker,
             args=(str(ffmpeg), media_path),
             daemon=True,
@@ -857,7 +857,7 @@ class VideoCleanupWorkflowMixin:
         self.update_stt_button_state()
         self.update_video_subtitle_button_state()
         self.update_audio_cleanup_button_state()
-        threading.Thread(
+        BackgroundThread(
             target=self.video_anomaly_detection_worker,
             args=(str(python_path), str(worker_path), media_path),
             daemon=True,
@@ -901,7 +901,7 @@ class VideoCleanupWorkflowMixin:
         self.update_stt_button_state()
         self.update_video_subtitle_button_state()
         self.update_audio_cleanup_button_state()
-        threading.Thread(
+        BackgroundThread(
             target=self.video_cleanup_repair_worker,
             args=(
                 str(ffmpeg),
@@ -1144,7 +1144,7 @@ class VideoCleanupWorkflowMixin:
         recent_output = []
         last_progress_percent = -1
         creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-        process = subprocess.Popen(
+        process = managed_popen(
             command,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
@@ -1191,7 +1191,7 @@ class VideoCleanupWorkflowMixin:
         recent_output = []
         last_progress_percent = -1
         creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-        process = subprocess.Popen(
+        process = managed_popen(
             command,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
@@ -1652,7 +1652,7 @@ class VideoCleanupWorkflowMixin:
             for frame_number in frames_to_load
         )
         self.cleanup_filmstrip_loading_keys = loading_keys
-        threading.Thread(
+        BackgroundThread(
             target=self.video_cleanup_filmstrip_worker,
             args=(generation, str(ffmpeg), media_path, frames_to_load, thumb_width),
             daemon=True,
@@ -1744,7 +1744,7 @@ class VideoCleanupWorkflowMixin:
         with tempfile.TemporaryDirectory(prefix="voicebridge-filmstrip-") as temp_dir:
             output_pattern = str(Path(temp_dir) / "frame_%05d.jpg")
             command = video_filmstrip_preview_command(ffmpeg, media_path, requested_frames, output_pattern, thumb_width)
-            process = subprocess.Popen(
+            process = managed_popen(
                 command,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,

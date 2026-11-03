@@ -109,6 +109,7 @@ def configure_model_cache(model_root):
     os.environ["TTS_HOME"] = str(tts_home)
     os.environ["COQUI_TTS_HOME"] = str(tts_home)
     os.environ["HF_HOME"] = str(huggingface_home)
+    os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
 
 
 def resolve_runtime_device(device):

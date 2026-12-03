@@ -19,6 +19,14 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
+If `PySide6.QtCore` fails to import after upgrading an existing environment from PySide6 6.12.0 to
+6.12.1, reinstall the Qt packages together. Their wheels share files that an in-place upgrade can remove.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip uninstall -y PySide6 PySide6-Essentials PySide6-Addons PySide6-Pdf PySide6-WebEngine shiboken6
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
 Optional ML runtime:
 
 ```powershell

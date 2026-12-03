@@ -1,4 +1,4 @@
-# Validated dependency constraints, Windows, 2026-11-03.
+# Validated dependency constraints, Windows, 2026-12-03.
 # Constraints select versions; requirements files select installed features.
 # Install the desired Torch 2.8 CPU/CUDA build first; public versions accept CUDA local suffixes.
 absl-py==2.4.0
@@ -12,8 +12,8 @@ asteroid-filterbanks==0.4.0
 attrs==26.1.0
 audioop-lts==0.2.2
 audioread==3.1.0
-av==17.0.1
-certifi==2026.10.23
+av==19.0.2
+certifi==2026.11.20
 cffi==2.0.0
 charset-normalizer==3.4.7
 click==8.4.1
@@ -23,7 +23,7 @@ contourpy==1.3.3
 coqpit-config==0.2.5
 coqui-tts-trainer==0.4.0
 coqui-tts==0.28.0
-ctranslate2==4.7.2
+ctranslate2==4.9.1
 cycler==0.12.1
 decorator==5.3.1
 defusedxml==0.7.1
@@ -41,8 +41,8 @@ grpcio==1.81.0
 hf-xet==1.8.0
 hf_transfer==0.1.9
 huggingface_hub==0.36.2
-idna==3.18
-imageio-ffmpeg==0.8.0
+idna==3.20
+imageio-ffmpeg==0.8.2
 inflect==7.5.0
 Jinja2==3.1.6
 joblib==1.5.3
@@ -54,7 +54,7 @@ librosa==0.11.0
 lightning-utilities==0.15.3
 lightning==2.6.6
 llvmlite==0.47.0
-lxml==6.1.1
+lxml==6.2.1
 Mako==1.3.12
 markdown-it-py==4.2.0
 Markdown==3.10.2
@@ -73,8 +73,8 @@ num2words==0.5.14
 numba==0.65.1
 numpy==2.4.6
 omegaconf==2.3.0
-onnxruntime==1.26.0
-opencv-python-headless==4.13.0.92
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
 opentelemetry-api==1.45.2
 opentelemetry-exporter-http-transport==0.66b2
 opentelemetry-exporter-otlp-common==0.66b2
@@ -87,7 +87,7 @@ opentelemetry-sdk==1.45.2
 opentelemetry-semantic-conventions==0.66b2
 optuna==4.9.0
 packaging==26.2
-pandas==3.0.3
+pandas==3.1.2
 pillow==13.0.0
 pip==26.3
 platformdirs==4.10.0

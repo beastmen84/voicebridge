@@ -32,10 +32,11 @@ except ImportError:
 from voicebridge.languages import normalize_language_code
 
 SUPPORTED_FILETYPES = [
-    ("Supported files", "*.docx *.doc *.txt *.pdf"),
+    ("Supported files", "*.docx *.doc *.txt *.pdf *.csv"),
     ("Word documents", "*.docx *.doc"),
     ("Text files", "*.txt"),
     ("PDF files", "*.pdf"),
+    ("CSV files", "*.csv"),
     ("All files", "*.*"),
 ]
 

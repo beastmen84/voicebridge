@@ -952,7 +952,7 @@ class VoiceBridgeQt(
                 "local_device": self.tts_local_device_key(),
                 "local_preset": self.tts_local_preset_key(),
                 "rate": self.rate_combo.currentText(),
-                "tab_index": self.tts_mode_index(),
+                "tab_index": self.tts_document_mode,
                 "split_mode": self.combo_current_data(self.tts_split_combo),
             }
 

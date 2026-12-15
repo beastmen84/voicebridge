@@ -222,7 +222,9 @@ def write_tts_timeline(
     return timeline_path
 
 
-def commit_tts_output(staged_audio: str | Path, audio_path: str | Path, **timeline_fields: Any) -> None:
+def commit_tts_output(
+    staged_audio: str | Path, audio_path: str | Path, *, overwrite: bool = True, **timeline_fields: Any
+) -> None:
     """Keep the old audio and timeline together if publishing either new file fails."""
     audio = Path(audio_path)
     timeline = tts_timeline_path(audio)
@@ -235,13 +237,16 @@ def commit_tts_output(staged_audio: str | Path, audio_path: str | Path, **timeli
     keep_recovery = False
     try:
         write_tts_timeline(audio, destination=new_timeline, **timeline_fields)
-        if audio.exists():
-            os.replace(audio, old_audio)
-        if timeline.exists():
-            os.replace(timeline, old_timeline)
-        os.replace(staged_audio, audio)
+        if overwrite:
+            if audio.exists():
+                os.replace(audio, old_audio)
+            if timeline.exists():
+                os.replace(timeline, old_timeline)
+        # Windows rename and POSIX link both fail if the final name is already taken.
+        publish = os.replace if overwrite else os.rename if os.name == "nt" else os.link
+        publish(staged_audio, audio)
         audio_installed = True
-        os.replace(new_timeline, timeline)
+        publish(new_timeline, timeline)
         timeline_installed = True
     except BaseException as original_error:
         try:

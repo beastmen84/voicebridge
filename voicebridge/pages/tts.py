@@ -74,6 +74,7 @@ from voicebridge.local_voice_sources import (
 )
 from voicebridge.media_tools import audio_duration_seconds, concatenate_mp3_files, convert_audio_to_mp3
 from voicebridge.models import TtsSegment
+from voicebridge.pages.tts_csv import CSV_MODE, CsvTtsWorkflowMixin
 from voicebridge.process_jobs import WorkerProcessOutput, run_worker_process_job
 from voicebridge.readers import (
     SUPPORTED_FILETYPES,
@@ -86,6 +87,7 @@ from voicebridge.readers import (
     read_txt,
 )
 from voicebridge.runtime_errors import is_cuda_runtime_failure
+from voicebridge.tts_csv import read_tts_csv
 from voicebridge.tts_engine import TtsCancelled, ensure_mp3_suffix, suggested_output_path
 from voicebridge.tts_text import split_edge_tts_text_for_tts, split_tts_text_for_tts
 from voicebridge.tts_timeline import commit_tts_output, load_local_tts_chunk_timeline
@@ -106,12 +108,12 @@ EDGE_TTS_RETRY_INTERVAL_MS = 2 * 60 * 1000
 EDGE_TTS_BLOCK_ATTEMPTS = 2
 
 
-class EdgeTtsUnavailableError(Exception):
+class EdgeTtsUnavailableError(RuntimeError):
     pass
 
 
 # noinspection PyAttributeOutsideInit,PyUnresolvedReferences,PyTypeChecker,PyMethodMayBeStatic
-class TtsWorkflowMixin:
+class TtsWorkflowMixin(CsvTtsWorkflowMixin):
     def tts_text(self, text: str, **kwargs) -> str:
         if kwargs and hasattr(self, "format_static_ui_text"):
             return self.format_static_ui_text(text, **kwargs)
@@ -167,6 +169,7 @@ class TtsWorkflowMixin:
         self.update_tts_local_preset_tooltip()
         self.update_tts_mode_note()
         self.update_block_settings_controls()
+        self.retranslate_tts_csv_page()
 
     def tts_engine_key(self):
         engine = self.tts_engine_combo.currentData()
@@ -644,13 +647,24 @@ class TtsWorkflowMixin:
         )
         if not path:
             return
-        previous = self.tts_input_picker.text()
-        self.update_tts_output_path_for_input_change(previous, path)
         self.tts_input_picker.set_text(path)
-        self.save_user_settings()
+        self.load_tts_input()
+
+    def load_tts_input(self):
+        path = self.tts_input_picker.text()
+        previous = self.tts_loaded_input_path
+        signature = file_signature(path)
+        if path == previous and (self.is_detecting_language or self.cached_input_signature == signature):
+            return
+        self.tts_loaded_input_path = path
+        self.update_tts_output_path_for_input_change(previous, path)
+        self.set_tts_mode(self.tts_document_mode)
         self.start_language_detection(path)
 
     def select_save_path(self):
+        if self.tts_mode_index() == CSV_MODE:
+            self.select_csv_output_folder()
+            return
         initial = self.tts_output_picker.text()
         if not initial and self.tts_input_picker.text():
             initial = suggested_output_path(self.tts_input_picker.text())
@@ -663,37 +677,76 @@ class TtsWorkflowMixin:
             self.save_user_settings()
 
     def update_tts_output_path_for_input_change(self, previous_input_path, new_input_path):
+        def suggested_destination(path):
+            if not path:
+                return ""
+            source = Path(path)
+            if source.suffix.lower() == ".csv":
+                return str(source.with_name(f"{source.stem}-audio"))
+            return suggested_output_path(path)
+
         current = self.tts_output_picker.text()
-        previous_suggestion = suggested_output_path(previous_input_path) if previous_input_path else ""
-        new_suggestion = suggested_output_path(new_input_path)
-        if not current or current == previous_suggestion or current == self.last_auto_save_path:
+        changed_output_type = (Path(previous_input_path).suffix.lower() == ".csv") != (
+            Path(new_input_path).suffix.lower() == ".csv"
+        )
+        automatic = {suggested_destination(previous_input_path), self.last_auto_save_path}
+        if changed_output_type or not current or current in automatic:
+            new_suggestion = suggested_destination(new_input_path)
             self.tts_output_picker.set_text(new_suggestion)
             self.last_auto_save_path = new_suggestion
 
-    def start_language_detection(self, path):
+    def start_language_detection(self, path, *, csv_changed=False):
+        self.tts_input_load_id += 1
+        self.tts_csv_changed = csv_changed
         self.detected_language_code = None
         self.detected_language_confidence = 0.0
         self.input_file_error_message = ""
+        self.tts_csv_model.set_rows([])
+        self.tts_csv_last_folder = ""
+        if not path:
+            self.is_detecting_language = False
+            self.cached_input_signature = None
+            self.cached_input_text = ""
+            self.hide_input_warning()
+            self.apply_language_voice_filter(None, 0.0)
+            self.tts_status.setText(self.tts_text("Ready."))
+            self.update_tts_button_state()
+            return
         self.is_detecting_language = True
         self.voice_combo.setEnabled(False)
         self.voice_status.setText(self.tts_text("Detecting file language..."))
         self.hide_input_warning()
-        self.tts_status.setText(self.tts_text("Reading file text..."))
+        csv_input = self.tts_mode_index() == CSV_MODE
+        self.tts_status.setText(self.tts_text("Reading CSV..." if csv_input else "Reading file text..."))
+        if csv_input:
+            self.tts_csv_summary.setText(self.tts_text("Reading CSV..."))
         self.update_tts_button_state()
-        BackgroundThread(target=self.detect_language_worker, args=(path, file_signature(path)), daemon=True).start()
+        BackgroundThread(
+            target=self.detect_language_worker, args=(path, file_signature(path), self.tts_input_load_id), daemon=True,
+        ).start()
 
-    def detect_language_worker(self, path, signature):
+    def detect_language_worker(self, path, signature, load_id):
+        rows = None
         try:
-            text = read_input_file(path)
-            if not text:
+            if Path(path).suffix.lower() == ".csv":
+                rows = read_tts_csv(path)
+                sample = [row.text for row in rows[:100] if not row.issue]
+                text = "\n".join(sample)[:12000]
+            else:
+                text = read_input_file(path)
+            if not text and not rows:
                 raise ValueError("The selected file contains no readable text.")
             language_code, confidence = detect_text_language(text)
-            self.post(self.language_detection_finished, path, signature, text, language_code, confidence, None)
+            self.post(
+                self.language_detection_finished, path, signature, load_id, text, language_code, confidence, None, rows,
+            )
         except (OSError, RuntimeError, ValueError) as exc:
-            self.post(self.language_detection_finished, path, signature, "", None, 0.0, str(exc))
+            self.post(self.language_detection_finished, path, signature, load_id, "", None, 0.0, str(exc), rows)
 
-    def language_detection_finished(self, path, signature, text, language_code, confidence, error_message):
-        if self.tts_input_picker.text() != path:
+    def language_detection_finished(
+        self, path, signature, load_id, text, language_code, confidence, error_message, rows,
+    ):
+        if self.tts_loaded_input_path != path or self.tts_input_load_id != load_id:
             return
         self.is_detecting_language = False
         self.cached_input_signature = signature
@@ -703,13 +756,19 @@ class TtsWorkflowMixin:
             self.tts_status.setText("Error.")
             self.voice_status.setText(error_message)
             self.show_input_warning_for_file(path, error_message)
+            if self.tts_mode_index() == CSV_MODE:
+                self.tts_csv_summary.setText(self.tts_text(error_message))
         else:
             self.input_file_error_message = ""
             self.detected_language_code = language_code
             self.detected_language_confidence = confidence
             self.apply_language_voice_filter(language_code, confidence)
             self.show_input_warning_for_file(path, "")
-            self.tts_status.setText("Ready.")
+            status = "CSV changed. Review the updated preview before generating." if self.tts_csv_changed else "Ready."
+            self.tts_status.setText(self.tts_text(status))
+            if rows is not None:
+                self.tts_csv_model.set_rows(rows)
+                self.refresh_csv_output_preview()
         self.update_tts_button_state()
 
     def apply_language_voice_filter(self, language_code, confidence):
@@ -776,6 +835,7 @@ class TtsWorkflowMixin:
 
     def update_tts_button_state(self):
         input_ready = self.tts_input_ready()
+        csv_mode = self.tts_mode_index() == CSV_MODE
         common_ready = (
             not self.is_detecting_language
             and not self.is_converting
@@ -800,6 +860,16 @@ class TtsWorkflowMixin:
                 and not self.voice_load_error_message
                 and bool(self.current_voice_map)
             )
+        if csv_mode:
+            model = self.tts_csv_model
+            ready = ready and bool(self.tts_output_picker.text()) and any(
+                not row.issue and row.line not in model.conflicts for row in model.rows
+            )
+        if hasattr(self, "tts_csv_model"):
+            editable = not (csv_mode and self.is_converting)
+            self.tts_input_picker.setEnabled(editable)
+            self.tts_output_picker.setEnabled(editable)
+            self.tts_engine_combo.setEnabled(editable)
         self.tts_generate_button.setEnabled(ready)
         self.set_tts_generate_button_primary(ready)
         if hasattr(self, "tts_download_model_button"):
@@ -811,7 +881,9 @@ class TtsWorkflowMixin:
         self.tts_cancel_button.setEnabled(self.is_converting and not self.tts_cancel_requested)
         output_ready = bool(self.tts_last_output_path and Path(self.tts_last_output_path).is_file())
         self.tts_open_output_button.setEnabled(output_ready)
-        self.tts_open_folder_button.setEnabled(output_ready)
+        self.tts_open_folder_button.setEnabled(
+            bool(self.tts_csv_last_folder) if csv_mode else output_ready
+        )
         if hasattr(self, "tts_audio_cleanup_button"):
             self.tts_audio_cleanup_button.setEnabled(output_ready and not self.is_converting)
         self.update_navigation_state()
@@ -820,6 +892,8 @@ class TtsWorkflowMixin:
         if not hasattr(self, "tts_input_picker"):
             return False
         input_path = self.tts_input_picker.text()
+        if Path(input_path).suffix.lower() == ".csv" and input_path != self.tts_loaded_input_path:
+            return False
         return bool(input_path and Path(input_path).is_file())
 
     def set_tts_generate_button_primary(self, is_primary: bool) -> None:
@@ -1113,7 +1187,6 @@ class TtsWorkflowMixin:
     def collect_local_tts_options(self):
         input_path = self.tts_input_picker.text()
         save_path = self.tts_output_picker.text()
-        profile = self.selected_tts_voice_profile()
         if not input_path:
             raise ValueError("Please select an input file.")
         if not os.path.isfile(input_path):
@@ -1127,15 +1200,20 @@ class TtsWorkflowMixin:
             raise ValueError("Language detection is still running. Please wait a moment.")
         if self.input_file_error_message:
             raise ValueError(self.input_file_error_message)
+        profile, device, preset = self.collect_local_voice_options()
+        self.tts_output_picker.set_text(save_path)
+        self.save_user_settings()
+        return input_path, save_path, profile, device, preset
+
+    def collect_local_voice_options(self):
+        profile = self.selected_tts_voice_profile()
         if not profile:
             raise ValueError("Please create and select a ready local voice.")
         if local_voice_requires_base_xtts(profile) and not local_tts_model_ready():
             raise ValueError("XTTS-v2 model is not downloaded yet. Use Download XTTS-v2 first.")
         if self.tts_local_device_key() == "cuda" and not self.stt_cuda_available:
             raise ValueError("CUDA is not available in the current ML runtime on this machine.")
-        self.tts_output_picker.set_text(save_path)
-        self.save_user_settings()
-        return input_path, save_path, profile, self.tts_local_device_key(), self.tts_local_preset_key()
+        return profile, self.tts_local_device_key(), self.tts_local_preset_key()
 
     def collect_multi_tts_options(self):
         source_path = self.tts_input_picker.text()
@@ -1295,6 +1373,9 @@ class TtsWorkflowMixin:
         return blocks
 
     def start_tts_conversion(self):
+        if self.tts_mode_index() == CSV_MODE:
+            self.start_csv_tts()
+            return
         if self.tts_engine_key() == "local":
             if self.tts_mode_index() == 1:
                 self.start_local_multi_tts_conversion()
@@ -1591,10 +1672,6 @@ class TtsWorkflowMixin:
             str(python_path),
             "-u",
             str(worker_path),
-            "--text-file",
-            str(text_path),
-            "--output",
-            str(output_path),
             "--language",
             profile["language_code"],
             "--device",
@@ -1604,6 +1681,8 @@ class TtsWorkflowMixin:
             "--model-dir",
             str(local_tts_model_dir()),
         ]
+        if text_path is not None:
+            command.extend(["--text-file", str(text_path), "--output", str(output_path)])
         if timeline_path is not None:
             command.extend(["--timeline-json", str(timeline_path)])
         for reference_path in profile["reference_paths"]:
@@ -1870,78 +1949,73 @@ class TtsWorkflowMixin:
             if self.tts_cancel_requested:
                 raise TtsCancelled()
 
+    def render_edge_mp3(self, text, voice, rate, work_dir, *, source_block_index=1, report_progress=False):
+        if self.tts_cancel_requested:
+            raise TtsCancelled()
+        chunks = split_edge_tts_text_for_tts(text)
+        if not chunks:
+            raise ValueError("The selected file appears to contain no readable text.")
+        part_paths = []
+        timeline_blocks = []
+        timeline_cursor = 0.0
+        total = len(chunks)
+        for index, chunk_text in enumerate(chunks, start=1):
+            if self.tts_cancel_requested:
+                raise TtsCancelled()
+            part_path = work_dir / f"part-{index:04d}.mp3"
+            for attempt in range(1, EDGE_TTS_BLOCK_ATTEMPTS + 1):
+                if report_progress:
+                    action = "Generating" if attempt == 1 else "Retrying"
+                    self.post(self.tts_status.setText, f"{action} block {index}/{total}...")
+                    self.post(self.update_tts_progress_percent, ((index - 1) / total) * 90)
+                try:
+                    asyncio.run(self.generate_edge_audio_to_file(chunk_text, voice, str(part_path), rate))
+                    part_duration = audio_duration_seconds(part_path)
+                    if part_duration <= 0:
+                        raise RuntimeError("TTS did not produce playable audio.")
+                    break
+                except (OSError, RuntimeError, TimeoutError):
+                    with suppress(OSError):
+                        part_path.unlink(missing_ok=True)
+                    if self.tts_cancel_requested:
+                        raise TtsCancelled() from None
+                    if attempt >= EDGE_TTS_BLOCK_ATTEMPTS:
+                        raise
+            if self.tts_cancel_requested:
+                raise TtsCancelled()
+            part_paths.append(part_path)
+            timeline_blocks.append(self.tts_timeline_block(
+                index=index,
+                source_block_index=source_block_index,
+                chunk_index=index,
+                start_seconds=timeline_cursor,
+                duration_seconds=part_duration,
+                text=chunk_text,
+                voice_short_name=voice,
+                rate=rate,
+            ))
+            timeline_cursor += part_duration
+            if report_progress:
+                self.post(self.update_tts_progress_percent, (index / total) * 90)
+        if len(part_paths) == 1:
+            return part_paths[0], timeline_blocks
+        if report_progress:
+            self.post(self.tts_status.setText, self.tts_text("Merging audio blocks..."))
+            self.post(self.update_tts_progress_percent, 95)
+        temp_output = work_dir / "merged.mp3"
+        concatenate_mp3_files(part_paths, temp_output)
+        return temp_output, timeline_blocks
+
     def conversion_worker(self, input_path, save_path, voice, rate, cached_text):
         try:
             text = cached_text if cached_text is not None else read_input_file(input_path)
-            if self.tts_cancel_requested:
-                raise TtsCancelled()
-            if not text.strip():
-                raise ValueError("The selected file appears to contain no readable text.")
-            chunks = split_edge_tts_text_for_tts(text)
-            if not chunks:
-                raise ValueError("The selected file appears to contain no readable text.")
             self.post(self.tts_status.setText, "Generating audio blocks... please wait.")
             with tempfile.TemporaryDirectory(
-                prefix="voicebridge-tts-",
-                dir=Path(save_path).resolve().parent,
+                prefix="voicebridge-tts-", dir=Path(save_path).resolve().parent,
             ) as temp_dir_name:
-                temp_dir = Path(temp_dir_name)
-                part_paths = []
-                timeline_blocks = []
-                timeline_cursor = 0.0
-                total = max(1, len(chunks))
-                for index, chunk_text in enumerate(chunks, start=1):
-                    if self.tts_cancel_requested:
-                        raise TtsCancelled()
-                    part_path = temp_dir / f"part-{index:04d}.mp3"
-                    part_duration = 0.0
-                    for attempt in range(1, EDGE_TTS_BLOCK_ATTEMPTS + 1):
-                        with suppress(OSError):
-                            part_path.unlink(missing_ok=True)
-                        status = f"Generating block {index}/{total}..."
-                        if attempt > 1:
-                            status = f"Retrying block {index}/{total}..."
-                        self.post(self.tts_status.setText, status)
-                        self.post(self.update_tts_progress_percent, ((index - 1) / total) * 90)
-                        try:
-                            asyncio.run(self.generate_edge_audio_to_file(chunk_text, voice, str(part_path), rate))
-                            part_duration = audio_duration_seconds(part_path)
-                            break
-                        except TtsCancelled:
-                            with suppress(OSError):
-                                part_path.unlink(missing_ok=True)
-                            raise
-                        except (EdgeTtsUnavailableError, OSError, RuntimeError, TimeoutError):
-                            with suppress(OSError):
-                                part_path.unlink(missing_ok=True)
-                            if self.tts_cancel_requested:
-                                raise TtsCancelled() from None
-                            if attempt >= EDGE_TTS_BLOCK_ATTEMPTS:
-                                raise
-                    if self.tts_cancel_requested:
-                        raise TtsCancelled()
-                    part_paths.append(part_path)
-                    timeline_blocks.append(
-                        self.tts_timeline_block(
-                            index=len(timeline_blocks) + 1,
-                            source_block_index=1,
-                            chunk_index=index,
-                            start_seconds=timeline_cursor,
-                            duration_seconds=part_duration,
-                            text=chunk_text,
-                            voice_short_name=voice,
-                            rate=rate,
-                        )
-                    )
-                    timeline_cursor += part_duration
-                    self.post(self.update_tts_progress_percent, (index / total) * 90)
-                self.post(self.tts_status.setText, self.tts_text("Merging audio blocks..."))
-                self.post(self.update_tts_progress_percent, 95)
-                temp_output = temp_dir / Path(save_path).name
-                if len(part_paths) == 1:
-                    shutil.copy2(part_paths[0], temp_output)
-                else:
-                    concatenate_mp3_files(part_paths, temp_output)
+                temp_output, timeline_blocks = self.render_edge_mp3(
+                    text, voice, rate, Path(temp_dir_name), report_progress=True,
+                )
                 if self.tts_cancel_requested:
                     raise TtsCancelled()
                 commit_tts_output(
@@ -1964,6 +2038,7 @@ class TtsWorkflowMixin:
             self.post(self.conversion_failed, str(exc))
         finally:
             self.post(self.finish_tts_conversion)
+
 
     def multi_voice_conversion_worker(self, source_path, save_path, segments):
         try:
@@ -2076,6 +2151,8 @@ class TtsWorkflowMixin:
         self.tts_progress.hide()
         self.update_local_tts_model_status()
         self.refresh_home_diagnostics()
+        if self.tts_mode_index() == CSV_MODE:
+            self.refresh_csv_output_preview()
         self.update_tts_button_state()
         self.update_stt_button_state()
         self.update_video_subtitle_button_state()
@@ -2096,7 +2173,9 @@ class TtsWorkflowMixin:
         open_path(self.tts_last_output_path)
 
     def open_tts_output_folder(self):
-        if self.tts_last_output_path and Path(self.tts_last_output_path).is_file():
+        if self.tts_mode_index() == CSV_MODE and self.tts_csv_last_folder:
+            open_path(self.tts_csv_last_folder)
+        elif self.tts_last_output_path and Path(self.tts_last_output_path).is_file():
             open_path(Path(self.tts_last_output_path).parent)
 
     def open_tts_output_in_audio_cleanup(self):
@@ -2128,10 +2207,12 @@ class TtsWorkflowMixin:
         self.tts_input_picker.button.clicked.connect(self.select_input_file)
         self.tts_output_picker.button.clicked.connect(self.select_save_path)
         self.tts_input_picker.edit.textChanged.connect(lambda _text: self.update_tts_button_state())
+        self.tts_input_picker.edit.editingFinished.connect(self.load_tts_input)
+        self.tts_output_picker.edit.editingFinished.connect(self.refresh_csv_output_preview)
         files_card.content_layout.addWidget(self.tts_input_picker)
         files_card.content_layout.addWidget(self.tts_output_picker)
-        mode_label = QLabel("Voice mode")
-        mode_label.setObjectName("FieldLabel")
+        self.tts_mode_label = QLabel("Voice mode")
+        self.tts_mode_label.setObjectName("FieldLabel")
         self.tts_single_mode_button = QPushButton("Single voice")
         self.tts_multi_mode_button = QPushButton("Multi-voice blocks")
         for button in (self.tts_single_mode_button, self.tts_multi_mode_button):
@@ -2150,7 +2231,7 @@ class TtsWorkflowMixin:
         self.tts_mode_note.setObjectName("Muted")
         self.tts_mode_note.setWordWrap(True)
         files_card.content_layout.addSpacing(4)
-        files_card.content_layout.addWidget(mode_label)
+        files_card.content_layout.addWidget(self.tts_mode_label)
         files_card.content_layout.addLayout(mode_row)
         files_card.content_layout.addWidget(self.tts_mode_note)
 
@@ -2276,6 +2357,7 @@ class TtsWorkflowMixin:
         self.multi_tts_tab = self.build_multi_tts_tab()
         self.tts_mode_stack.addWidget(self.single_tts_page)
         self.tts_mode_stack.addWidget(self.multi_tts_tab)
+        self.tts_csv_page = self.build_tts_csv_page()
         self.tts_mode_stack.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
         layout.addWidget(self.tts_mode_stack, 1)
 
@@ -2308,6 +2390,7 @@ class TtsWorkflowMixin:
         action_bar.content_layout.addWidget(self.tts_progress)
         action_bar.content_layout.addWidget(self.tts_status)
         layout.addWidget(action_bar)
+        layout.addWidget(self.tts_csv_page, 1)
         layout.addStretch(1)
 
         self.set_tts_mode(0)
@@ -2328,18 +2411,34 @@ class TtsWorkflowMixin:
     def tts_mode_index(self):
         if not hasattr(self, "tts_mode_stack"):
             return 0
+        if Path(self.tts_loaded_input_path).suffix.lower() == ".csv":
+            return CSV_MODE
         return self.tts_mode_stack.currentIndex()
 
     def set_tts_mode(self, index):
-        index = 1 if index == 1 else 0
         if not hasattr(self, "tts_mode_stack"):
             return
-        if index == 1 and self.tts_engine_key() == "local" and not self.local_multi_voice_available():
-            index = 0
-        self.tts_mode_stack.setCurrentIndex(index)
+        csv_mode = Path(self.tts_loaded_input_path).suffix.lower() == ".csv"
+        if csv_mode:
+            index = CSV_MODE
+        else:
+            index = 1 if index == 1 else 0
+            if index == 1 and self.tts_engine_key() == "local" and not self.local_multi_voice_available():
+                index = 0
+            self.tts_document_mode = index
+        self.tts_mode_stack.setCurrentIndex(0 if csv_mode else index)
         self.tts_mode_stack.setVisible(index == 1)
+        self.tts_csv_page.setVisible(csv_mode)
         self.tts_single_mode_button.setChecked(index == 0)
         self.tts_multi_mode_button.setChecked(index == 1)
+        self.tts_single_mode_button.setVisible(not csv_mode)
+        self.tts_multi_mode_button.setVisible(not csv_mode)
+        self.tts_open_output_button.setVisible(not csv_mode)
+        self.tts_audio_cleanup_button.setVisible(not csv_mode)
+        self.tts_mode_label.setText(self.tts_text("CSV batch" if csv_mode else "Voice mode"))
+        self.tts_output_picker.label.setText(self.tts_text("Output folder" if csv_mode else "Save MP3 as"))
+        self.tts_output_picker.button.setText(self.tts_text("Choose folder..." if csv_mode else "Save as..."))
+        self.tts_generate_button.setText(self.tts_text("Generate MP3s" if csv_mode else "Generate MP3"))
         self.update_tts_mode_note()
         self.update_block_settings_controls()
         self.refresh_block_voice_combo_for_engine()
@@ -2352,7 +2451,9 @@ class TtsWorkflowMixin:
             return
         index = self.tts_mode_index()
         local = self.tts_engine_key() == "local"
-        if index == 0:
+        if index == CSV_MODE:
+            text = "Uses the selected voice for every row. Each row creates its own MP3."
+        elif index == 0:
             text = "Uses the selected voice and speed for the whole document."
             if local:
                 text = "Uses the selected voice profile for the whole document."

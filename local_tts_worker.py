@@ -1,5 +1,6 @@
 import argparse
 import importlib
+import json
 import os
 import sys
 import wave
@@ -332,20 +333,13 @@ def download_xtts_model(args):
     progress(100)
 
 
-def synthesize(args):
+def prepare_synthesis(args):
     model_dir = Path(args.model_dir or (project_root() / "models" / "coqui")).resolve()
     configure_model_cache(model_dir)
     if args.offline:
         os.environ["HF_HUB_OFFLINE"] = "1"
         os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
-    text_path = Path(args.text_file).resolve()
-    output_path = Path(args.output).resolve()
-    output_path = validate_output_path(output_path, source_path=text_path, create_parent=True)
-    if not text_path.is_file():
-        raise ValueError(f"Text file not found: {text_path}")
-
-    chunks = split_tts_text_for_xtts(read_text(text_path))
     speaker_wav = reference_audio_paths(args.speaker_wav)
     language = normalize_tts_language(args.language)
     device = resolve_runtime_device(args.device)
@@ -355,28 +349,69 @@ def synthesize(args):
     progress(35)
 
     preset_key = normalize_local_tts_preset_key(args.preset)
-    status(f"Prepared {len(chunks)} local TTS chunk(s).")
     status(f"Using XTTS preset: {local_tts_preset_label(preset_key)}.")
+    return tts, speaker_wav, language, local_tts_preset_settings(preset_key)
+
+
+def synthesize_to_wav(text, output_path, timeline_path, synthesis):
+    tts, speaker_wav, language, settings = synthesis
+    chunks = split_tts_text_for_xtts(text)
+    status(f"Prepared {len(chunks)} local TTS chunk(s).")
     timeline_chunks = synthesize_text_chunks(
         tts,
         chunks,
         speaker_wav,
         language,
         output_path,
-        local_tts_preset_settings(preset_key),
+        settings,
     )
     progress(95)
     if not output_path.is_file() or output_path.stat().st_size <= 0:
         raise RuntimeError("Local TTS did not create an audio file.")
-    if args.timeline_json:
+    if timeline_path:
         write_local_tts_chunk_timeline(
-            args.timeline_json,
+            timeline_path,
             audio_path=output_path,
             chunks=timeline_chunks,
             total_duration_seconds=wav_duration_seconds(output_path),
         )
     status(f"Done: {output_path}")
     progress(100)
+
+
+def synthesize(args):
+    text_path = Path(args.text_file).resolve()
+    output_path = Path(args.output).resolve()
+    output_path = validate_output_path(output_path, source_path=text_path, create_parent=True)
+    if not text_path.is_file():
+        raise ValueError(f"Text file not found: {text_path}")
+    text = read_text(text_path)
+    synthesize_to_wav(text, output_path, args.timeline_json, prepare_synthesis(args))
+
+
+def synthesize_batch(args):
+    directory = Path(args.batch_dir).resolve()
+    if not directory.is_dir():
+        raise ValueError(f"Batch working directory not found: {directory}")
+    synthesis = prepare_synthesis(args)
+    wav_path = directory / "row.wav"
+    timeline_path = directory / "row.json"
+    while True:
+        print("BATCH_READY", flush=True)
+        request = sys.stdin.readline()
+        if not request:
+            return
+        text = json.loads(request)
+        if text is None:
+            return
+        for path in (wav_path, timeline_path):
+            path.unlink(missing_ok=True)
+        try:
+            synthesize_to_wav(text, wav_path, timeline_path, synthesis)
+        except (OSError, RuntimeError, ValueError) as exc:
+            print("BATCH_RESULT " + json.dumps(str(exc) or type(exc).__name__), flush=True)
+        else:
+            print("BATCH_RESULT null", flush=True)
 
 
 def parse_args():
@@ -394,6 +429,7 @@ def parse_args():
     parser.add_argument("--config-path")
     parser.add_argument("--model-dir")
     parser.add_argument("--timeline-json")
+    parser.add_argument("--batch-dir")
     parser.add_argument("--offline", action="store_true")
     return parser.parse_args()
 
@@ -403,6 +439,8 @@ def main():
         args = parse_args()
         if args.download_model:
             download_xtts_model(args)
+        elif args.batch_dir:
+            synthesize_batch(args)
         else:
             if not args.text_file:
                 raise ValueError("Text file path is required.")

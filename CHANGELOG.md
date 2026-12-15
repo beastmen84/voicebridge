@@ -6,6 +6,12 @@ VoiceBridge currently uses manual release notes. The beta versions below are rec
 
 ## Unreleased
 
+## 1.0.5 - 2026-12-15 - CSV batch text to speech
+
+- Added CSV input to Text to Speech. Each valid row uses the first column as the file name and the second column as the text for a separate MP3.
+- Added a preview with row validation, progress and a problem filter. Restarting a batch in the same output folder skips existing files.
+- Added batch generation for Edge TTS and Local TTS. Local TTS loads the selected voice model once per batch.
+
 ## 1.0.4 - 2026-11-03 - Maintenance and dependency audit
 
 - Updated app dependencies, including Edge TTS 7.3.1 to restore online synthesis, Qt 6.12 and PDF/OCR packages.
